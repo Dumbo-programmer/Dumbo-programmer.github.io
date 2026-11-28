@@ -49,15 +49,17 @@ const jsonLd = {
 interface PhotoCardProps {
   photo: GalleryPhoto;
   eager?: boolean;
+  seoOnly?: boolean;
 }
 
-const PhotoCard = ({ photo, eager = false }: PhotoCardProps) => (
+const PhotoCard = ({ photo, eager = false, seoOnly = false }: PhotoCardProps) => (
   <figure className="group overflow-hidden rounded-2xl border border-line bg-white/5 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-line-accent/60 hover:shadow-glow">
     <a
       href={photo.src}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Open full-size image: ${photo.alt}`}
+      tabIndex={seoOnly ? -1 : undefined}
       className="block"
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-black/60">
@@ -79,9 +81,10 @@ interface PhotoGridProps {
   title?: string;
   description?: string;
   photos: GalleryPhoto[];
+  seoOnly?: boolean;
 }
 
-const PhotoGrid = ({ id, title, description, photos }: PhotoGridProps) => (
+const PhotoGrid = ({ id, title, description, photos, seoOnly = false }: PhotoGridProps) => (
   <section
     id={id}
     aria-labelledby={title ? `${id}-heading` : undefined}
@@ -100,7 +103,12 @@ const PhotoGrid = ({ id, title, description, photos }: PhotoGridProps) => (
     )}
     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
       {photos.map((photo, index) => (
-        <PhotoCard key={photo.src} photo={photo} eager={index === 0} />
+        <PhotoCard
+          key={photo.src}
+          photo={photo}
+          eager={!seoOnly && index === 0}
+          seoOnly={seoOnly}
+        />
       ))}
     </div>
   </section>
@@ -135,8 +143,13 @@ const PhotoGallery = () => {
         </Reveal>
 
         <div className="space-y-16">
-          <Reveal delay={0.08}>
-            <PhotoGrid id="portrait-photos" photos={personalPhotos} />
+          {/* Kept in the DOM with descriptive alt text for SEO, but visually hidden. */}
+          <Reveal delay={0.08} className="sr-only pointer-events-none">
+            <PhotoGrid
+              id="portrait-photos"
+              photos={personalPhotos}
+              seoOnly
+            />
           </Reveal>
 
           <Reveal delay={0.12}>
