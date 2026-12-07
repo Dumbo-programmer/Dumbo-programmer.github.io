@@ -22,6 +22,12 @@ const knownCertificates: Certificate[] = [
   { file: "iymc.png", title: "IYMC Certificate", caption: "International Youth Math Challenge certificate" },
   { file: "kaipho.png", title: "KAIPHO Silver Medal", caption: "Kazan National Research Technical University silver medal" },
   { file: "nasac.png", title: "NASA Space Apps Challenge", caption: "NASA Space Apps Challenge participation certificate" },
+  {
+    file: "nsac.png",
+    src: "/nsac.png",
+    title: "NASA Space Apps Challenge 2026 — Global Finalists",
+    caption: "Responsible for physics, abstract, model selection, and UI",
+  },
   { file: "pb177.png", title: "Physics Brawl", caption: "International Physics Brawl certificate" },
   { file: "pb29.png", title: "Physics Brawl — Top 29 Team", caption: "29th place out of 1,584 international teams" },
   {

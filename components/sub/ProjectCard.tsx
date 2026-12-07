@@ -51,7 +51,7 @@ const ProjectCard = ({
         </div>
       )}
 
-      <p className="mt-3 line-clamp-4 text-sm leading-relaxed text-gray-300">
+      <p className="mt-3 text-sm leading-relaxed text-gray-300">
         {description}
       </p>
 

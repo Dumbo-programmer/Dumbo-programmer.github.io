@@ -64,6 +64,16 @@ const researchData: {
       "Maintain a bilingual math problem-solving platform with 100+ auto-gradable problems, timed tests, instant rational-answer grading, saved reviews, leaderboards, contests, and offline support in Bangla and English.",
     tags: ["Mathematics Education", "React", "TypeScript", "Bangla + English"],
   },
+  {
+    typeA: "image",
+    src: "/praxis.png",
+    title: "Praxis, Phasor",
+    sub: "Developer",
+    link: "https://phasor.site",
+    description:
+      "Developer at Praxis, the experimental physics wing of Phasor — a free, youth-led non-profit built by students who represented Bangladesh at the IPhO and APhO to make self-learning physics organized and accessible. Helped create and improve the pendulum simulation, and is currently implementing more browser-based experiments alongside live equations and worked past papers.",
+    tags: ["Physics Education", "Browser Simulations", "Non-profit", "Open Learning"],
+  },
 ];
 
 const Research = () => {

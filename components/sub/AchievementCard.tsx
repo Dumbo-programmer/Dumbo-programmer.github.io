@@ -31,7 +31,7 @@ const AchievementCard = ({
   >
     <div className="flex flex-1 flex-col p-5">
       <h3 className="text-base font-semibold leading-snug text-white">{title}</h3>
-      <p className="mt-3 line-clamp-4 text-sm leading-relaxed text-gray-300">
+      <p className="mt-3 text-sm leading-relaxed text-gray-300">
         {description}
       </p>
     </div>

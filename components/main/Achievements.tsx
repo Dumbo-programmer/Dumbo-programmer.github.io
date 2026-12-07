@@ -72,6 +72,14 @@ const achievementData: {
     description: "Exoplanet AI Model.",
   },
   {
+    src: "/nsac.png",
+    title: "NASA Space Apps Challenge 2026 — Global Finalists",
+    description:
+      "Global finalists in the NASA Space Apps Challenge 2026. Responsible for the physics, abstract, model selection, and UI.",
+    imageAlt:
+      "NASA Space Apps Challenge 2026 global finalists graphic — physics, abstract, model selection, and UI contributor",
+  },
+  {
     src: "/lc.png",
     title: "LeetCode",
     description: "Top 7% · 200+ problems solved.",

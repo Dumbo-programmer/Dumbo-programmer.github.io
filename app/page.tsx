@@ -122,6 +122,7 @@ export default function Home() {
       "President of St. Joseph Higher Secondary School Math Club (2026-2027)",
       "Vice President & Head of Academics, Josephite Math Club (2024-2025)",
       "Full Stack Developer",
+      "Developer, Praxis, Phasor",
       "Physics Olympiad Champion — BdPhO National Champion, PHIGA #1 Worldwide",
     ],
     "description":
@@ -261,6 +262,12 @@ export default function Home() {
       },
       {
         "@type": "Award",
+        "name": "NASA Space Apps Challenge 2026 — Global Finalists",
+        "description": "Global finalists in the NASA Space Apps Challenge 2026. Responsible for the physics, abstract, model selection, and UI.",
+        "image": "https://tawhid.is-a.dev/nsac.png"
+      },
+      {
+        "@type": "Award",
         "name": "8th Josephite Math Mania \u2014 Organizer",
         "description": "Organized as President of the Josephite Math Club (2026-2027). One of the biggest national math events in the country, with over 5000 participants and 22 events."
       },
@@ -329,6 +336,13 @@ export default function Home() {
         "url": "#",
         "description": "Academic team member supporting mathematics and physics Olympiad preparation and academic excellence programs across multiple cohorts.",
         "keywords": "education, math olympiad, physics olympiad, academic excellence"
+      },
+      {
+        "@type": "Organization",
+        "name": "Praxis, Phasor",
+        "url": "https://phasor.site",
+        "description": "Developer at Praxis, the experimental physics wing of Phasor — a free, youth-led non-profit built by students who represented Bangladesh at the International Physics Olympiad and Asian Physics Olympiad to make self-learning physics organized and accessible. Helped create and improve the pendulum simulation and is currently implementing more browser-based experiments.",
+        "keywords": "physics education, browser simulations, pendulum simulation, IPhO, APhO, non-profit, Bangladesh, open learning"
       },
       {
         "@type": "Organization",

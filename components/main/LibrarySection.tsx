@@ -53,7 +53,7 @@ const LibrarySection = () => {
                 <h3 className="mb-1 text-base font-semibold text-white">
                   {item.title}
                 </h3>
-                <p className="flex-1 text-xs leading-relaxed text-gray-400 line-clamp-3">
+                <p className="flex-1 text-xs leading-relaxed text-gray-400">
                   {item.description}
                 </p>
                 {item.tags.length > 0 && (
