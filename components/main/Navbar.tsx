@@ -147,6 +147,7 @@ const Navbar = () => {
           <Image
             src="/NavLogo.png"
             alt="Tawhid Bin Omar portfolio logo"
+            title="Tawhid Bin Omar portfolio logo"
             width={70}
             height={70}
             className="w-11 h-11 sm:w-[60px] sm:h-[60px] object-contain cursor-pointer hover:animate-slowspin"

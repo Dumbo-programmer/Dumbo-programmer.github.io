@@ -39,7 +39,12 @@ const ResearchCard = ({
     href={link}
     ariaLabel={`View ${title} - ${sub}`}
     media={
-      <MediaPanel src={src} typeA={typeA} alt={`${title} by Tawhid Bin Omar`} />
+      <MediaPanel
+        src={src}
+        typeA={typeA}
+        title={title}
+        alt={`${title} — ${sub} role held by Tawhid Bin Omar`}
+      />
     }
   >
     <div className="flex flex-1 flex-col p-5">

@@ -84,6 +84,7 @@ export default function Home() {
         "copyrightNotice": "© 2026 Tawhid Bin Omar. All rights reserved.",
         "license": "https://tawhid.is-a.dev/license",
         "acquireLicensePage": "https://tawhid.is-a.dev/license",
+        "creator": { "@id": "https://tawhid.is-a.dev/#person" },
         "representativeOfPage": true
       },
       ...allPhotos.map((photo) => ({
@@ -607,7 +608,8 @@ export default function Home() {
           "description": "Preview video for DeadBoot, a short puzzle platformer where each death changes the room and leaves the player's body behind as a solid block.",
           "contentUrl": "https://indie.fabless-bridge.ai/media/deadboot.mp4",
           "thumbnailUrl": "https://indie.fabless-bridge.ai/art/deadboot/shot-3.webp",
-          "publisher": { "@id": "https://tawhid.is-a.dev/#person" }
+          "publisher": { "@id": "https://tawhid.is-a.dev/#person" },
+          "creator": { "@id": "https://tawhid.is-a.dev/#person" }
         },
         "keywords": "DeadBoot, puzzle platformer, HTML5 game, indie game, death mechanic, Hack Club Harvest, Tawhid Bin Omar",
         "creator": { "@type": "Person", "name": "Tawhid Bin Omar", "url": "https://tawhid.is-a.dev" }

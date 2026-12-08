@@ -169,7 +169,8 @@ const Skills = () => {
                       <div className="relative h-7 w-7 shrink-0">
                         <Image
                           src={skill.Image}
-                          alt={skill.skill_name}
+                          alt={`${skill.skill_name} logo`}
+                          title={`${skill.skill_name} logo`}
                           fill
                           sizes="28px"
                           className="object-contain"

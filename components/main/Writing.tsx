@@ -139,6 +139,7 @@ const Writing = () => {
                 <Image
                   src={item.src}
                   alt={item.alt}
+                  title={item.title}
                   fill
                   sizes="96px"
                   className="object-contain"

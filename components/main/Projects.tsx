@@ -259,8 +259,12 @@ const projectData: {
 ];
 
 
-const Projects = () => {
-  const [showAll, setShowAll] = useState(false);
+interface ProjectsProps {
+  showAllByDefault?: boolean;
+}
+
+const Projects = ({ showAllByDefault = false }: ProjectsProps) => {
+  const [showAll, setShowAll] = useState(showAllByDefault);
 
   return (
     <section
@@ -309,16 +313,18 @@ const Projects = () => {
           </AnimatePresence>
         </div>
 
-        <div className="mt-10 flex justify-center">
-          <button
-            type="button"
-            onClick={() => setShowAll(!showAll)}
-            className="btn-primary"
-            aria-label={showAll ? "Show less projects" : "Show more projects"}
-          >
-            {showAll ? "Show Less" : "Show More"}
-          </button>
-        </div>
+        {!showAllByDefault && (
+          <div className="mt-10 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAll(!showAll)}
+              className="btn-primary"
+              aria-label={showAll ? "Show less projects" : "Show more projects"}
+            >
+              {showAll ? "Show Less" : "Show More"}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

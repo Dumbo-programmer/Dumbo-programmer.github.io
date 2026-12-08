@@ -99,6 +99,7 @@ const GalleryCarousel = ({ slides, autoPlayInterval = 5000 }: GalleryCarouselPro
               <Image
                 src={slide.image}
                 alt={slide.imageAlt}
+                title={slide.title}
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 1200px"

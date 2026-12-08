@@ -87,7 +87,8 @@ const HeroContent = () => {
           <div className="absolute inset-0 rounded-full bg-gradient-to-br from-purple-500/30 to-cyan-500/20 blur-2xl" />
           <Image
             src="/perimg/tawhid-bin-omar-headshot.png"
-            alt="Portrait of Tawhid Bin Omar"
+            alt="Tawhid Bin Omar — Bangladeshi physicist, competitive programmer, and STEM educator"
+            title="Tawhid Bin Omar portrait"
             width={1024}
             height={1536}
             priority

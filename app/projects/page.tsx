@@ -32,7 +32,7 @@ export default function ProjectsPage() {
       eyebrow="Portfolio"
     >
       <Skills />
-      <Projects />
+      <Projects showAllByDefault />
     </SectionPage>
   );
 }

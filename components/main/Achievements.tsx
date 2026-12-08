@@ -13,12 +13,16 @@ const achievementData: {
     title: "Bangladesh Physics Olympiad (BdPhO)",
     description:
       "1× national champion · 2× regional champion · 2× national finalist · IPhO Camper.",
+    imageAlt:
+      "Bangladesh Physics Olympiad (BdPhO) national champion award graphic for Tawhid Bin Omar",
   },
   {
     src: "/certis/pb29.png",
     title: "Physics Brawl",
     description:
       "29th place out of 1,584 teams internationally · 10th nationwide.",
+    imageAlt:
+      "Physics Brawl certificate — Tawhid Bin Omar's team ranked 29th out of 1,584 international teams",
   },
   {
     src: "/physicscup.png",
@@ -33,43 +37,59 @@ const achievementData: {
     title: "PHIGA #1 Worldwide",
     description:
       "1st place out of 1,211 participants in the PHIGA International Physics Competition.",
+    imageAlt:
+      "PHIGA International Physics Competition #1 worldwide award graphic — Tawhid Bin Omar ranked 1st out of 1,211 participants",
   },
   {
     src: "/certis/qcwc.png",
     title: "Queen’s Commonwealth Essay Competition — Silver Award",
     description: "Silver Award out of 53,840 entries.",
+    imageAlt:
+      "Queen's Commonwealth Essay Competition Silver Award certificate for Tawhid Bin Omar",
   },
   {
     src: "/paper1.png",
     title: "Published Research Papers",
     description:
       "Peer-reviewed publication on entropy-minimal noise schedules for diffusion models; preprint on geometric distortion of quantum state space under noise.",
+    imageAlt:
+      "Published research papers by Tawhid Bin Omar on diffusion models and quantum state space",
   },
   {
     src: "/bdoaa.png",
     title: "Bangladesh Olympiad on Astronomy and Astrophysics (BDOAA)",
     description: "15th Nationally · IOAA Camper.",
+    imageAlt:
+      "Bangladesh Olympiad on Astronomy and Astrophysics (BDOAA) award graphic — 15th nationally and IOAA camper",
   },
   {
     src: "/certis/kaipho.png",
     title: "KAIPHO — Silver Medal",
     description:
       "Awarded a silver medal at KAIPHO, hosted by Kazan National Research Technical University.",
+    imageAlt:
+      "KAIPHO silver medal certificate — Tawhid Bin Omar, Kazan National Research Technical University",
   },
   {
     src: "/certis/iaac_hon.png",
     title: "International Astronomy and Astrophysics Competition (IAAC)",
     description: "Silver Honor.",
+    imageAlt:
+      "International Astronomy and Astrophysics Competition (IAAC) Silver Honor certificate for Tawhid Bin Omar",
   },
   {
     src: "/certis/bdoc.png",
     title: "BDOC Chemistry Olympiad",
     description: "Finalist.",
+    imageAlt:
+      "BDOC Chemistry Olympiad finalist certificate for Tawhid Bin Omar",
   },
   {
     src: "/certis/nasac.png",
     title: "NASA Space Apps Challenge",
     description: "Exoplanet AI Model.",
+    imageAlt:
+      "NASA Space Apps Challenge exoplanet AI model certificate for Tawhid Bin Omar",
   },
   {
     src: "/nsac.png",
@@ -83,11 +103,15 @@ const achievementData: {
     src: "/lc.png",
     title: "LeetCode",
     description: "Top 7% · 200+ problems solved.",
+    imageAlt:
+      "LeetCode achievement graphic — Tawhid Bin Omar is in the top 7% with 200+ problems solved",
   },
   {
     src: "/codeforces.png",
     title: "Codeforces",
     description: "1300+ rating.",
+    imageAlt:
+      "Codeforces profile rating graphic — Tawhid Bin Omar has a 1300+ rating",
   },
 ];
 

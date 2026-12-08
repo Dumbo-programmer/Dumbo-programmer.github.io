@@ -26,6 +26,7 @@ const AchievementCard = ({
         src={src}
         typeA={typeA}
         alt={imageAlt ?? `${title} achievement`}
+        title={title}
       />
     }
   >

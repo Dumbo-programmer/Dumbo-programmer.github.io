@@ -1,4 +1,9 @@
 /** @type {import('next-sitemap').IConfig} */
+const fs = require("fs");
+const path = require("path");
+
+const SITE_URL = "https://tawhid.is-a.dev";
+
 const photoImages = [
   {
     src: "/perimg/tawhid-bin-omar-portrait.png",
@@ -87,8 +92,159 @@ const photoImages = [
   },
 ];
 
+const photoImageBySrc = new Map(photoImages.map((image) => [image.src, image]));
+
+// Images that identify the site but are not always rendered as <img> elements.
+const identityImages = [
+  {
+    src: "/tawhid.png",
+    title: "Tawhid Bin Omar — Profile Photo",
+    caption:
+      "Official profile photo of Tawhid Bin Omar, Bangladeshi physicist, competitive programmer, and STEM educator.",
+  },
+  {
+    src: "/og-image.png",
+    title: "Tawhid Bin Omar — Portfolio Preview",
+    caption:
+      "Preview image for the portfolio of Tawhid Bin Omar — aspiring physicist, competitive programmer, and STEM educator.",
+  },
+];
+
+const imageExtensions = new Set([
+  ".png",
+  ".jpg",
+  ".jpeg",
+  ".webp",
+  ".avif",
+  ".gif",
+  ".svg",
+]);
+
+const decodeHtml = (value) =>
+  (value || "")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&#x27;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">");
+
+const normalizeImageSrc = (src) => {
+  const decoded = decodeHtml(src);
+  if (!decoded || decoded.startsWith("data:") || decoded.startsWith("blob:")) {
+    return null;
+  }
+
+  const nextImageMatch = decoded.match(/[?&]url=([^&]+)/);
+  const raw = nextImageMatch ? decodeURIComponent(nextImageMatch[1]) : decoded;
+  if (!raw) return null;
+
+  if (raw.startsWith("http://") || raw.startsWith("https://")) {
+    try {
+      const url = new URL(raw);
+      return url.origin === SITE_URL ? url.pathname : null;
+    } catch {
+      return null;
+    }
+  }
+
+  return raw.startsWith("/") ? raw : null;
+};
+
+const isImagePath = (src) =>
+  imageExtensions.has(path.extname(src.split("?")[0]).toLowerCase());
+
+const routeFromHtmlFile = (filePath, root) => {
+  const relative = path.relative(root, filePath).replace(/\\/g, "/");
+  if (!relative.endsWith(".html")) return null;
+
+  const withoutExtension = relative.slice(0, -5);
+  if (
+    withoutExtension === "index" ||
+    withoutExtension === "404" ||
+    withoutExtension === "500" ||
+    withoutExtension.startsWith("_") ||
+    withoutExtension.includes("[")
+  ) {
+    return withoutExtension === "index" ? "/" : null;
+  }
+
+  return `/${withoutExtension}`;
+};
+
+/**
+ * Read the generated HTML so every rendered <img> is represented in the image
+ * sitemap. This avoids maintaining a second, easy-to-forget image list.
+ */
+const collectRenderedPageImages = () => {
+  const root = path.join(process.cwd(), ".next", "server", "app");
+  if (!fs.existsSync(root)) return null;
+
+  const pages = new Map();
+  const directories = [root];
+
+  while (directories.length > 0) {
+    const directory = directories.pop();
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      const fullPath = path.join(directory, entry.name);
+      if (entry.isDirectory()) {
+        directories.push(fullPath);
+        continue;
+      }
+      if (!entry.isFile() || !entry.name.endsWith(".html")) continue;
+
+      const route = routeFromHtmlFile(fullPath, root);
+      if (!route) continue;
+
+      const html = fs.readFileSync(fullPath, "utf8");
+      const images = new Map();
+      const imageTags = html.match(/<img\b[^>]*>/gi) || [];
+
+      for (const tag of imageTags) {
+        const src = normalizeImageSrc(
+          tag.match(/\bsrc="([^"]*)"/i)?.[1]
+        );
+        if (!src || !isImagePath(src)) continue;
+
+        const alt = decodeHtml(tag.match(/\balt="([^"]*)"/i)?.[1]).trim();
+        const title =
+          decodeHtml(tag.match(/\btitle="([^"]*)"/i)?.[1]).trim() ||
+          alt ||
+          path.basename(src);
+        const caption = alt || title;
+
+        if (!images.has(src)) {
+          images.set(src, { src, title, caption });
+        }
+      }
+
+      if (images.size > 0) {
+        pages.set(route, [...images.values()]);
+      }
+    }
+  }
+
+  return pages;
+};
+
+const toImageEntry = (image, siteUrl) => {
+  const override = photoImageBySrc.get(image.src);
+  return {
+    loc: new URL(image.src, siteUrl),
+    title: override?.title ?? image.title,
+    caption: override?.caption ?? image.caption,
+    license: new URL("/license", siteUrl),
+    geoLocation: "Dhaka, Bangladesh",
+  };
+};
+
+const pagePriority = (route) => {
+  if (route === "/") return 1;
+  if (route.startsWith("/writing/")) return 0.6;
+  return 0.8;
+};
+
 module.exports = {
-  siteUrl: "https://tawhid.is-a.dev",
+  siteUrl: SITE_URL,
   generateRobotsTxt: true,
   generateIndexSitemap: false,
   changefreq: 'weekly',
@@ -98,12 +254,7 @@ module.exports = {
   transform: async (config, path) => ({
     loc: path,
     changefreq: path === '/' ? 'weekly' : 'monthly',
-    priority:
-      path === '/'
-        ? 1
-        : path.startsWith('/writing/')
-          ? 0.6
-          : 0.8,
+    priority: pagePriority(path),
     lastmod: new Date().toISOString(),
   }),
   robotsTxtOptions: {
@@ -115,21 +266,49 @@ module.exports = {
     ],
   },
   additionalPaths: async (config) => {
-    const images = photoImages.map((image) => ({
-      loc: new URL(image.src, config.siteUrl),
-      title: image.title,
-      caption: image.caption,
-      license: new URL('/license', config.siteUrl),
-      geoLocation: 'Dhaka, Bangladesh',
-    }));
-    return [
-      {
-        loc: '/',
-        changefreq: 'weekly',
+    const renderedPages = collectRenderedPageImages();
+    const entries = [];
+
+    if (renderedPages) {
+      for (const [route, images] of renderedPages) {
+        entries.push({
+          loc: route,
+          changefreq: route === "/" ? "weekly" : "monthly",
+          priority: pagePriority(route),
+          lastmod: new Date().toISOString(),
+          images: images.map((image) => toImageEntry(image, config.siteUrl)),
+        });
+      }
+    }
+
+    const homeEntry = entries.find((entry) => entry.loc === "/");
+    const homeImages = homeEntry ? homeEntry.images : [];
+    const knownHomeImages = new Set(
+      homeImages.map((image) => image.loc.toString())
+    );
+
+    const fallbackImages = renderedPages ? [] : photoImages;
+    for (const image of [...fallbackImages, ...identityImages]) {
+      const entry = toImageEntry(image, config.siteUrl);
+      if (!knownHomeImages.has(entry.loc.toString())) {
+        homeImages.push(entry);
+        knownHomeImages.add(entry.loc.toString());
+      }
+    }
+
+    if (!homeEntry) {
+      entries.push({
+        loc: "/",
+        changefreq: "weekly",
         priority: 1,
-        images,
-      },
-    ];
+        lastmod: new Date().toISOString(),
+        images: homeImages,
+      });
+    } else if (homeImages.length > 0) {
+      homeEntry.images = homeImages;
+    }
+
+    return entries;
   },
 };
   

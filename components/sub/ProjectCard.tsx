@@ -43,6 +43,7 @@ const ProjectCard = ({
         <MediaPanel
           src={src}
           typeA={typeA}
+          title={title}
           alt={
             typeA === "video"
               ? `${title} game preview by Tawhid Bin Omar`

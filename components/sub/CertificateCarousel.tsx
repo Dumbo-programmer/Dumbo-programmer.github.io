@@ -151,6 +151,7 @@ const CertificateCarousel = () => {
                   <Image
                     src={certificate.src ?? `/certis/${certificate.file}`}
                     alt={`${certificate.title} — certificate earned by Tawhid Bin Omar`}
+                    title={certificate.title}
                     width={250}
                     height={200}
                     className="object-contain max-h-full max-w-full"

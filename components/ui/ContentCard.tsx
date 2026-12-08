@@ -47,6 +47,7 @@ const ContentCard = ({
 interface MediaPanelProps {
   src: string;
   alt: string;
+  title?: string;
   typeA?: "image" | "video";
   className?: string;
 }
@@ -54,6 +55,7 @@ interface MediaPanelProps {
 export const MediaPanel = ({
   src,
   alt,
+  title,
   typeA = "image",
   className = "",
 }: MediaPanelProps) => (
@@ -69,11 +71,13 @@ export const MediaPanel = ({
         loop
         preload="metadata"
         aria-label={alt}
+        title={title}
       />
     ) : (
       <Image
         src={src}
         alt={alt}
+        title={title}
         width={300}
         height={200}
         className="h-full w-full object-contain"
