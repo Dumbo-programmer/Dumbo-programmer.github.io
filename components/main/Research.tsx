@@ -52,7 +52,7 @@ const researchData: {
     title: "Team Nokkhotropoth",
     sub: "Mechanical Engineering Department Lead",
     description:
-      "Co-founded and co-led a 4-member robotics-for-good R&D team for accessibility, healthcare, and disaster response. Designed and deployed 10+ autonomous assistive systems, including robotic canes, HUD captioning glasses, spatial-audio hearing aids, and communication wearables.",
+      "Co-founded and co-led a 6-member robotics-for-good R&D team for accessibility, healthcare, and disaster response. Designed and deployed 10+ autonomous assistive systems, including robotic canes, HUD captioning glasses, spatial-audio hearing aids, and communication wearables.",
     tags: ["Robotics", "Assistive Systems", "Embedded Systems", "UN SDG"],
   },
   {
