@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { HiMail, HiMenu, HiX } from "react-icons/hi";
@@ -19,10 +20,12 @@ import {
   TAB_EVENT,
   TAB_IDS,
   TAB_LABELS,
+  TAB_PATHS,
   type TabId,
   type TabNavigationDetail,
   requestTab,
   tabFromHash,
+  tabFromPath,
 } from "@/utils/tabs";
 
 const headerLabels: Record<TabId, string> = {
@@ -67,9 +70,11 @@ const headerSocials = [
 ];
 
 const Navbar = () => {
+  const pathname = usePathname();
   const [active, setActive] = useState<TabId>(DEFAULT_TAB);
   const [menuOpen, setMenuOpen] = useState(false);
   const tabRefs = useRef<Partial<Record<TabId, HTMLAnchorElement | null>>>({});
+  const activeTab = tabFromPath(pathname) ?? active;
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -82,8 +87,8 @@ const Navbar = () => {
     if (typeof window === "undefined") return;
 
     const syncFromHash = () => {
-      const hash = window.location.hash;
-      setActive(hash ? tabFromHash(hash) : DEFAULT_TAB);
+      const pathTab = tabFromPath(window.location.pathname);
+      setActive(pathTab ?? (window.location.hash ? tabFromHash(window.location.hash) : DEFAULT_TAB));
     };
     const onTabRequest = (event: Event) => {
       setActive((event as CustomEvent<TabNavigationDetail>).detail.tab);
@@ -106,6 +111,7 @@ const Navbar = () => {
   ) => {
     setMenuOpen(false);
     if (typeof window === "undefined" || window.location.pathname !== "/") return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
     event.preventDefault();
     setActive(tab);
@@ -113,7 +119,7 @@ const Navbar = () => {
   };
 
   const handleTabKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    const currentIndex = TAB_IDS.indexOf(active);
+    const currentIndex = TAB_IDS.indexOf(activeTab);
     let nextIndex: number | null = null;
 
     if (event.key === "ArrowRight") nextIndex = (currentIndex + 1) % TAB_IDS.length;
@@ -134,8 +140,7 @@ const Navbar = () => {
     <div className="fixed top-0 z-50 h-[65px] w-full border-b border-line/50 bg-ink/70 px-3 backdrop-blur-md sm:px-6 lg:px-10">
       <div className="w-full h-full flex flex-row items-center justify-between m-auto px-1 sm:px-[10px]">
         <a
-          href="/#projects"
-          onClick={(event) => handleNavClick(event, "projects")}
+          href="/"
           className="h-auto w-auto flex flex-row items-center"
           aria-label="Tawhid Bin Omar — Home"
         >
@@ -158,7 +163,7 @@ const Navbar = () => {
             className="mx-[15px] flex items-center justify-between gap-4 rounded-full border border-line-accent/40 bg-ink/60 px-4 py-2 text-gray-200 xl:gap-6 xl:px-5"
           >
             {TAB_IDS.map((tab) => {
-              const isActive = active === tab;
+              const isActive = activeTab === tab;
               return (
                 <a
                   key={tab}
@@ -166,7 +171,7 @@ const Navbar = () => {
                     tabRefs.current[tab] = node;
                   }}
                   id={`tab-${tab}`}
-                  href={`/#${tab}`}
+                  href={TAB_PATHS[tab]}
                   role="tab"
                   aria-selected={isActive}
                   aria-controls={`panel-${tab}`}
@@ -258,13 +263,13 @@ const Navbar = () => {
             {TAB_IDS.map((tab, index) => (
               <motion.a
                 key={tab}
-                href={`/#${tab}`}
-                aria-current={active === tab ? "page" : undefined}
+                href={TAB_PATHS[tab]}
+                aria-current={activeTab === tab ? "page" : undefined}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.05 + index * 0.05, duration: 0.3 }}
                 className={`inline-flex items-center gap-3 text-2xl transition-colors duration-300 ${
-                  active === tab
+                  activeTab === tab
                     ? "text-accent-light"
                     : "text-gray-200 hover:text-accent-light"
                 }`}

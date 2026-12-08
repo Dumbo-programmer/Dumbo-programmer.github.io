@@ -15,7 +15,7 @@ const Footer = () => {
   return (
     <footer className="relative z-10 border-t border-line/60 bg-ink/60 py-12 text-gray-200">
       <div className="section-shell">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-5">
           <div className="flex flex-col items-start">
             <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-white">
               Community
@@ -105,6 +105,30 @@ const Footer = () => {
             >
               <FaYoutube size={18} aria-hidden="true" />
               YouTube
+            </a>
+          </div>
+
+          <div className="flex flex-col items-start">
+            <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-white">
+              Explore
+            </h2>
+            <a href="/projects" className={footerLink}>
+              Projects
+            </a>
+            <a href="/roles" className={footerLink}>
+              Roles &amp; Leadership
+            </a>
+            <a href="/achievements" className={footerLink}>
+              Achievements
+            </a>
+            <a href="/gallery" className={footerLink}>
+              Gallery
+            </a>
+            <a href="/writing" className={footerLink}>
+              Writing
+            </a>
+            <a href="/contact" className={footerLink}>
+              Contact
             </a>
           </div>
 

@@ -2,8 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import Achievements from "@/components/main/Achievements";
-import CertificateCarousel from "@/components/sub/CertificateCarousel";
+import AchievementsSection from "@/components/main/AchievementsSection";
 import Contact from "@/components/main/Contact";
 import EducationImpactSection from "@/components/main/EducationImpactSection";
 import LibrarySection from "@/components/main/LibrarySection";
@@ -12,7 +11,6 @@ import Projects from "@/components/main/Projects";
 import Research from "@/components/main/Research";
 import Skills from "@/components/main/Skills";
 import Writing from "@/components/main/Writing";
-import SectionHeading from "@/components/ui/SectionHeading";
 import {
   DEFAULT_TAB,
   TAB_EVENT,
@@ -20,34 +18,6 @@ import {
   TabNavigationDetail,
   tabFromHash,
 } from "@/utils/tabs";
-
-const AchievementsSection = () => (
-  <section className="py-16 sm:py-20" aria-labelledby="achievements-heading">
-    <SectionHeading
-      id="achievements-heading"
-      title="Achievements"
-      description="Competition results, research milestones, selected honours, and the full certificate archive."
-      className="mb-10"
-    />
-
-    <Achievements />
-
-    <div
-      id="certificates"
-      className="mt-14 scroll-mt-36"
-      aria-labelledby="certificates-heading"
-    >
-      <SectionHeading
-        as="h3"
-        id="certificates-heading"
-        title="Certificates"
-        description="A full archive of competition, research, and course certifications."
-        className="mb-6"
-      />
-      <CertificateCarousel />
-    </div>
-  </section>
-);
 
 const TabbedPortfolio = () => {
   const [active, setActive] = useState<TabId>(DEFAULT_TAB);

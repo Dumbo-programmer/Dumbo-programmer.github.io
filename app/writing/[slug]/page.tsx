@@ -108,7 +108,7 @@ export default function WritingPiecePage({ params }: WritingPageProps) {
         "url": "https://tawhid.is-a.dev",
       },
       "creator": { "@id": "https://tawhid.is-a.dev/#person" },
-      "isPartOf": { "@id": "https://tawhid.is-a.dev/#writing-works" },
+      "isPartOf": { "@id": "https://tawhid.is-a.dev/writing#works" },
     },
     {
       "@context": "https://schema.org",
@@ -134,7 +134,7 @@ export default function WritingPiecePage({ params }: WritingPageProps) {
             "@type": "ListItem",
             "position": 2,
             "name": "Writing",
-            "item": "https://tawhid.is-a.dev/#writing",
+            "item": "https://tawhid.is-a.dev/writing",
           },
           {
             "@type": "ListItem",
@@ -165,7 +165,7 @@ export default function WritingPiecePage({ params }: WritingPageProps) {
           <span aria-hidden="true" className="mx-2">
             /
           </span>
-          <Link href="/#writing" className="hover:text-purple-300">
+          <Link href="/writing" className="hover:text-purple-300">
             Writing
           </Link>
           <span aria-hidden="true" className="mx-2">
@@ -216,7 +216,7 @@ export default function WritingPiecePage({ params }: WritingPageProps) {
             <span />
           )}
           <Link
-            href="/#writing"
+            href="/writing"
             className="rounded-full border border-purple-500/40 bg-purple-500/10 px-5 py-3 text-sm text-purple-200 hover:bg-purple-500/20"
           >
             All writing

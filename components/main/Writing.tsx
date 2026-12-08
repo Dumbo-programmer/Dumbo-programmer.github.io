@@ -47,11 +47,11 @@ const writingJsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    "@id": "https://tawhid.is-a.dev/#writing-works",
+    "@id": "https://tawhid.is-a.dev/writing#works",
     "name": "Writing by Tawhid Bin Omar",
     "description":
       "Poetry, essays, and short stories on love, loss, belonging, philosophy, and the people who shape us.",
-    "url": "https://tawhid.is-a.dev/#writing",
+    "url": "https://tawhid.is-a.dev/writing",
     "inLanguage": "en",
     "numberOfItems": writingPieces.length,
     "itemListElement": writingPieces.map((piece, index) => ({
@@ -73,14 +73,14 @@ const writingJsonLd = [
           "name": "Tawhid Bin Omar",
           "url": "https://tawhid.is-a.dev",
         },
-        "isPartOf": { "@id": "https://tawhid.is-a.dev/#profile-page" },
+        "isPartOf": { "@id": "https://tawhid.is-a.dev/writing#works" },
       },
     })),
   },
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    "@id": "https://tawhid.is-a.dev/#writing-breadcrumb",
+    "@id": "https://tawhid.is-a.dev/writing#breadcrumb",
     "itemListElement": [
       {
         "@type": "ListItem",
@@ -92,7 +92,7 @@ const writingJsonLd = [
         "@type": "ListItem",
         "position": 2,
         "name": "Writing",
-        "item": "https://tawhid.is-a.dev/#writing",
+        "item": "https://tawhid.is-a.dev/writing",
       },
     ],
   },

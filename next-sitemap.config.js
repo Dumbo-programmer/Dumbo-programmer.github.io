@@ -95,6 +95,17 @@ module.exports = {
   priority: 0.7,
   sitemapSize: 5000,
   exclude: ['/api/*'],
+  transform: async (config, path) => ({
+    loc: path,
+    changefreq: path === '/' ? 'weekly' : 'monthly',
+    priority:
+      path === '/'
+        ? 1
+        : path.startsWith('/writing/')
+          ? 0.6
+          : 0.8,
+    lastmod: new Date().toISOString(),
+  }),
   robotsTxtOptions: {
     policies: [
       {

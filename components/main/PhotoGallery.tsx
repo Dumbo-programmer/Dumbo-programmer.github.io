@@ -33,11 +33,11 @@ const imageObject = (photo: GalleryPhoto) => ({
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ImageGallery",
-  "@id": `${SITE_URL}/#gallery`,
+  "@id": `${SITE_URL}/gallery#gallery`,
   name: "Tawhid Bin Omar — STEM Teaching and Outreach Photo Gallery",
   description:
     "Portraits of Tawhid Bin Omar and photos from mathematics, physics, and STEM teaching sessions and outreach events in Bangladesh.",
-  url: `${SITE_URL}/#gallery`,
+  url: `${SITE_URL}/gallery`,
   image: allPhotos.map(imageObject),
   about: { "@id": `${SITE_URL}/#person` },
   creator: { "@id": `${SITE_URL}/#person` },

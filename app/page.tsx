@@ -429,8 +429,12 @@ export default function Home() {
     "isPartOf": { "@id": "https://tawhid.is-a.dev/#website" },
     "mainEntity": { "@id": "https://tawhid.is-a.dev/#person" },
     "hasPart": [
-      { "@id": "https://tawhid.is-a.dev/#writing-works" },
-      { "@id": "https://tawhid.is-a.dev/#gallery" }
+      { "@id": "https://tawhid.is-a.dev/projects#webpage" },
+      { "@id": "https://tawhid.is-a.dev/roles#webpage" },
+      { "@id": "https://tawhid.is-a.dev/gallery#webpage" },
+      { "@id": "https://tawhid.is-a.dev/achievements#webpage" },
+      { "@id": "https://tawhid.is-a.dev/writing#webpage" },
+      { "@id": "https://tawhid.is-a.dev/contact#webpage" }
     ],
     "about": { "@id": "https://tawhid.is-a.dev/#person" },
     "creator": { "@id": "https://tawhid.is-a.dev/#person" },
@@ -443,13 +447,13 @@ export default function Home() {
     "name": "Main Navigation",
     "url": "https://tawhid.is-a.dev",
     "about": [
-      { "name": "Projects", "url": "https://tawhid.is-a.dev/#projects" },
-      { "name": "Roles", "url": "https://tawhid.is-a.dev/#roles" },
-      { "name": "Notes", "url": "https://tawhid.is-a.dev/#notes" },
-      { "name": "Gallery", "url": "https://tawhid.is-a.dev/#gallery" },
-      { "name": "Achievements", "url": "https://tawhid.is-a.dev/#achievements" },
-      { "name": "Writing", "url": "https://tawhid.is-a.dev/#writing" },
-      { "name": "Contact", "url": "https://tawhid.is-a.dev/#contact" },
+      { "name": "Projects", "url": "https://tawhid.is-a.dev/projects" },
+      { "name": "Roles & Leadership", "url": "https://tawhid.is-a.dev/roles" },
+      { "name": "Notes", "url": "https://tawhid.is-a.dev/notes" },
+      { "name": "Gallery", "url": "https://tawhid.is-a.dev/gallery" },
+      { "name": "Achievements", "url": "https://tawhid.is-a.dev/achievements" },
+      { "name": "Writing", "url": "https://tawhid.is-a.dev/writing" },
+      { "name": "Contact", "url": "https://tawhid.is-a.dev/contact" },
       { "name": "Library", "url": "https://tawhid.is-a.dev/notes" }
     ]
   };
@@ -459,12 +463,13 @@ export default function Home() {
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tawhid.is-a.dev" },
-      { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://tawhid.is-a.dev/#projects" },
-      { "@type": "ListItem", "position": 3, "name": "Roles", "item": "https://tawhid.is-a.dev/#roles" },
-      { "@type": "ListItem", "position": 4, "name": "Notes", "item": "https://tawhid.is-a.dev/#notes" },
-      { "@type": "ListItem", "position": 5, "name": "Gallery", "item": "https://tawhid.is-a.dev/#gallery" },
-      { "@type": "ListItem", "position": 6, "name": "Achievements", "item": "https://tawhid.is-a.dev/#achievements" },
-      { "@type": "ListItem", "position": 7, "name": "Writing", "item": "https://tawhid.is-a.dev/#writing" }
+      { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://tawhid.is-a.dev/projects" },
+      { "@type": "ListItem", "position": 3, "name": "Roles & Leadership", "item": "https://tawhid.is-a.dev/roles" },
+      { "@type": "ListItem", "position": 4, "name": "Notes", "item": "https://tawhid.is-a.dev/notes" },
+      { "@type": "ListItem", "position": 5, "name": "Gallery", "item": "https://tawhid.is-a.dev/gallery" },
+      { "@type": "ListItem", "position": 6, "name": "Achievements", "item": "https://tawhid.is-a.dev/achievements" },
+      { "@type": "ListItem", "position": 7, "name": "Writing", "item": "https://tawhid.is-a.dev/writing" },
+      { "@type": "ListItem", "position": 8, "name": "Contact", "item": "https://tawhid.is-a.dev/contact" }
     ]
   };
 

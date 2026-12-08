@@ -20,6 +20,16 @@ export const TAB_LABELS: Record<TabId, string> = {
   contact: "Contact",
 };
 
+export const TAB_PATHS: Record<TabId, string> = {
+  projects: "/projects",
+  roles: "/roles",
+  notes: "/notes",
+  gallery: "/gallery",
+  achievements: "/achievements",
+  writing: "/writing",
+  contact: "/contact",
+};
+
 export const DEFAULT_TAB: TabId = "projects";
 
 export const TAB_EVENT = "portfolio:tab";
@@ -56,6 +66,13 @@ export function tabFromHash(hash: string): TabId {
   const key = hash.replace(/^#/, "").trim().toLowerCase();
   if (key.startsWith("writing-")) return "writing";
   return HASH_ALIASES[key] ?? DEFAULT_TAB;
+}
+
+export function tabFromPath(pathname: string): TabId | null {
+  const normalized = pathname.replace(/\/+$/, "") || "/";
+  return (
+    TAB_IDS.find((tab) => TAB_PATHS[tab] === normalized) ?? null
+  );
 }
 
 export function requestTab(

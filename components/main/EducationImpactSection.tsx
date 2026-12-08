@@ -24,7 +24,7 @@ const EducationImpactSection = () => {
         "name": "Josephite Math Club",
         "description":
           "Mathematics and programming club led by President Tawhid Bin Omar, serving 700+ students through workshops, Olympiad mentoring, and national contests.",
-        "url": "https://tawhid.is-a.dev/#roles",
+        "url": "https://tawhid.is-a.dev/roles",
       },
       {
         "@type": "ItemList",
