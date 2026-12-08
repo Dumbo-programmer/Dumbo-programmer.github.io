@@ -123,6 +123,7 @@ export default function Home() {
       "Vice President & Head of Academics, Josephite Math Club (2024-2025)",
       "Full Stack Developer",
       "Developer, Praxis, Phasor",
+      "Physics Olympiad Trainer, TEMS Academy of Olympiad Math & Science",
       "Physics Olympiad Champion — BdPhO National Champion, PHIGA #1 Worldwide",
     ],
     "description":
@@ -343,6 +344,13 @@ export default function Home() {
         "url": "https://phasor.site",
         "description": "Developer at Praxis, the experimental physics wing of Phasor — a free, youth-led non-profit built by students who represented Bangladesh at the International Physics Olympiad and Asian Physics Olympiad to make self-learning physics organized and accessible. Helped create and improve the pendulum simulation and is currently implementing more browser-based experiments.",
         "keywords": "physics education, browser simulations, pendulum simulation, IPhO, APhO, non-profit, Bangladesh, open learning"
+      },
+      {
+        "@type": "Organization",
+        "name": "TEMS Academy of Olympiad Math & Science",
+        "url": "#",
+        "description": "Physics Olympiad Trainer: Training students in physics Olympiad problem solving and conceptual foundations across mechanics, electromagnetism, thermodynamics, and modern physics.",
+        "keywords": "physics olympiad, teaching, problem solving, STEM education, mechanics, electromagnetism, thermodynamics, modern physics"
       },
       {
         "@type": "Organization",

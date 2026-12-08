@@ -74,6 +74,15 @@ const researchData: {
       "Developer at Praxis, the experimental physics wing of Phasor — a free, youth-led non-profit built by students who represented Bangladesh at the IPhO and APhO to make self-learning physics organized and accessible. Helped create and improve the pendulum simulation, and is currently implementing more browser-based experiments alongside live equations and worked past papers.",
     tags: ["Physics Education", "Browser Simulations", "Non-profit", "Open Learning"],
   },
+  {
+    typeA: "image",
+    src: "/tems.png",
+    title: "TEMS Academy of Olympiad Math & Science",
+    sub: "Physics Olympiad Trainer",
+    description:
+      "Training students in physics Olympiad problem solving and conceptual foundations across mechanics, electromagnetism, thermodynamics, and modern physics.",
+    tags: ["Physics Olympiad", "Teaching", "Problem Solving", "STEM Education"],
+  },
 ];
 
 const Research = () => {
