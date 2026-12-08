@@ -568,6 +568,36 @@ export default function Home() {
         "softwareVersion": "1.0",
         "keywords": "Prothom Alo Gonit Ishkul, math problem solving platform, auto-gradable math problems, Bangla math platform, online math practice",
         "creator": { "@type": "Person", "name": "Tawhid Bin Omar", "url": "https://tawhid.is-a.dev" }
+      },
+      {
+        "@type": "VideoGame",
+        "position": 12,
+        "name": "DeadBoot",
+        "description": "A short puzzle platformer where every death matters. The player's body stays behind as a solid block that can be stood on, used to hold pressure plates, or placed over spikes. Dying rewrites the room's gravity, friction, dash charges, or layout and adds a note to the room's music. Includes a Custom Level Builder and Parkour mode.",
+        "url": "https://indie.fabless-bridge.ai/deadboot/",
+        "sameAs": ["https://tawhidzip.itch.io/deadboot"],
+        "applicationCategory": "Game",
+        "gamePlatform": ["Web browser", "HTML5"],
+        "operatingSystem": "Web",
+        "genre": ["Puzzle platformer", "Precision platformer", "Narrative"],
+        "playMode": "SinglePlayer",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        },
+        "video": {
+          "@type": "VideoObject",
+          "name": "DeadBoot — game preview",
+          "description": "Preview video for DeadBoot, a short puzzle platformer where each death changes the room and leaves the player's body behind as a solid block.",
+          "contentUrl": "https://indie.fabless-bridge.ai/media/deadboot.mp4",
+          "thumbnailUrl": "https://indie.fabless-bridge.ai/art/deadboot/shot-3.webp",
+          "publisher": { "@id": "https://tawhid.is-a.dev/#person" }
+        },
+        "keywords": "DeadBoot, puzzle platformer, HTML5 game, indie game, death mechanic, Hack Club Harvest, Tawhid Bin Omar",
+        "creator": { "@type": "Person", "name": "Tawhid Bin Omar", "url": "https://tawhid.is-a.dev" }
       }
     ]
   };

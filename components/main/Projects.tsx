@@ -11,10 +11,31 @@ const projectData: {
   description: string;
   tags?: string[];
   link: string;
+  linkLabel?: string;
+  secondaryLink?: string;
+  secondaryLinkLabel?: string;
   purpose?: string;
   impact?: string;
   users?: string;
 }[] = [
+  {
+    typeA: "video",
+    src: "https://indie.fabless-bridge.ai/media/deadboot.mp4",
+    title: "DeadBoot",
+    link: "https://indie.fabless-bridge.ai/deadboot/",
+    linkLabel: "View showcase",
+    secondaryLink: "https://tawhidzip.itch.io/deadboot",
+    secondaryLinkLabel: "Play on itch.io",
+    description:
+      "A short puzzle platformer where every death matters. Your body stays behind as a solid block you can stand on, hold pressure plates with, or use to cover spikes. Dying rewrites the room's gravity, friction, dash charges, or layout and adds a note to the music.",
+    purpose:
+      "Turn failure into a mechanic: every death becomes a tool and changes the room, so players learn by experimenting instead of simply restarting.",
+    impact:
+      "Released as a free HTML5 game and submitted to Hack Club Harvest. Includes a Custom Level Builder with saved slots and a Parkour mode, and plays on desktop keyboards and landscape touch devices.",
+    users:
+      "Players who enjoy short, experimental puzzle-platformers and game designers exploring death-as-mechanic ideas.",
+    tags: ["HTML5", "Puzzle Platformer", "Game Design", "Pixel Art", "Hack Club Harvest"],
+  },
   {
     typeA: "image",
     src: "/crates.png",
@@ -273,6 +294,9 @@ const Projects = () => {
                     src={project.src}
                     title={project.title}
                     link={project.link}
+                    linkLabel={project.linkLabel}
+                    secondaryLink={project.secondaryLink}
+                    secondaryLinkLabel={project.secondaryLinkLabel}
                     description={project.description}
                     typeA={project.typeA}
                     tags={project.tags}
