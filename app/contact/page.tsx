@@ -27,7 +27,7 @@ export default function ContactPage() {
       path="/contact"
       eyebrow="Get in Touch"
     >
-      <Contact />
+      <Contact showHeading={false} />
     </SectionPage>
   );
 }

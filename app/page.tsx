@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 import { allPhotos } from "@/constants/gallery";
 
 export const metadata: Metadata = {
-  title: "Tawhid Bin Omar — Physicist, Rust & STEM Educator",
+  title: "Tawhid Bin Omar — Problem Solver, Programmer & STEM Educator",
   description:
     "Physics Olympiad champion, published researcher, and STEM educator building free problem-solving resources for 700+ students in Bangladesh.",
   authors: [{ name: "Tawhid Bin Omar", url: "https://tawhid.is-a.dev" }],
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Tawhid Bin Omar — Physicist, Rust & STEM Educator",
+    title: "Tawhid Bin Omar — Problem Solver, Programmer & STEM Educator",
     description:
       "Physics Olympiad champion, published researcher, and STEM educator building free learning resources in Bangladesh.",
     url: "https://tawhid.is-a.dev",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tawhid Bin Omar — Physicist, Rust & STEM Educator",
+    title: "Tawhid Bin Omar — Problem Solver, Programmer & STEM Educator",
     description:
       "Physics Olympiad champion, published researcher, and STEM educator building free learning resources in Bangladesh.",
     images: ["https://tawhid.is-a.dev/og-image.png"],
@@ -422,7 +422,7 @@ export default function Home() {
     "@type": "ProfilePage",
     "@id": "https://tawhid.is-a.dev/#profile-page",
     "name": "Tawhid Bin Omar — Portfolio",
-    "headline": "Tawhid Bin Omar — Physicist, Number Theorist, Competitive Programmer & STEM Educator",
+    "headline": "Tawhid Bin Omar — Problem Solver, Programmer & STEM Educator",
     "description":
       "The official online profile of Tawhid Bin Omar — aspiring physicist, number theory enthusiast, competitive programmer, and STEM educator from Dhaka, Bangladesh. Creator of the Open Problem Solving Library, BdPhO National Champion, PHIGA 1st place worldwide.",
     "url": "https://tawhid.is-a.dev",

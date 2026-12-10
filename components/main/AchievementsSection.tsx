@@ -2,14 +2,23 @@ import Achievements from "@/components/main/Achievements";
 import CertificateCarousel from "@/components/sub/CertificateCarousel";
 import SectionHeading from "@/components/ui/SectionHeading";
 
-const AchievementsSection = () => (
-  <section className="py-16 sm:py-20" aria-labelledby="achievements-heading">
-    <SectionHeading
-      id="achievements-heading"
-      title="Achievements"
-      description="Competition results, research milestones, selected honours, and the full certificate archive."
-      className="mb-10"
-    />
+interface Props {
+  showHeading?: boolean;
+}
+
+const AchievementsSection = ({ showHeading = true }: Props) => (
+  <section
+    className="py-16 sm:py-20"
+    aria-labelledby={showHeading ? "achievements-heading" : undefined}
+  >
+    {showHeading && (
+      <SectionHeading
+        id="achievements-heading"
+        title="Achievements"
+        description="Competition results, research milestones, selected honours, and the full certificate archive."
+        className="mb-10"
+      />
+    )}
 
     <Achievements />
 

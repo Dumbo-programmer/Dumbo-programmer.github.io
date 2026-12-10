@@ -29,7 +29,7 @@ export default function RolesPage() {
       path="/roles"
       eyebrow="Experience"
     >
-      <Research />
+      <Research showHeading={false} />
     </SectionPage>
   );
 }

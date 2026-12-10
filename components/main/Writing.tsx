@@ -98,7 +98,11 @@ const writingJsonLd = [
   },
 ];
 
-const Writing = () => {
+interface Props {
+  showHeading?: boolean;
+}
+
+const Writing = ({ showHeading = true }: Props) => {
   const [category, setCategory] = useState<"All" | WritingCategory>("All");
   const [query, setQuery] = useState("");
 
@@ -115,17 +119,23 @@ const Writing = () => {
   }, [category, query]);
 
   return (
-    <section className="w-full py-10" id="writing" aria-labelledby="writing-heading">
+    <section
+      className="w-full py-10"
+      id="writing"
+      aria-labelledby={showHeading ? "writing-heading" : undefined}
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(writingJsonLd) }}
       />
-      <SectionHeading
-        id="writing-heading"
-        title="Writing"
-        description="Poetry, essays, and short stories on love, loss, belonging, philosophy, and the people who shape us."
-        className="mb-10"
-      />
+      {showHeading && (
+        <SectionHeading
+          id="writing-heading"
+          title="Writing"
+          description="Poetry, essays, and short stories on love, loss, belonging, philosophy, and the people who shape us."
+          className="mb-10"
+        />
+      )}
 
       <div className="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {recognitions.map((item, index) => (

@@ -52,7 +52,7 @@ const researchData: {
     title: "Team Nokkhotropoth",
     sub: "Mechanical Engineering Department Lead",
     description:
-      "Co-founded and co-led a 6-member robotics-for-good R&D team for accessibility, healthcare, and disaster response. Designed and deployed 10+ autonomous assistive systems, including robotic canes, HUD captioning glasses, spatial-audio hearing aids, and communication wearables.",
+      "Co-founded and co-led a 13-member robotics-for-good R&D team for accessibility, healthcare, and disaster response. Designed and deployed 10+ autonomous assistive systems, including robotic canes, HUD captioning glasses, spatial-audio hearing aids, and communication wearables.",
     tags: ["Robotics", "Assistive Systems", "Embedded Systems", "UN SDG"],
   },
   {
@@ -85,19 +85,25 @@ const researchData: {
   },
 ];
 
-const Research = () => {
+interface Props {
+  showHeading?: boolean;
+}
+
+const Research = ({ showHeading = true }: Props) => {
   return (
     <section
       className="py-16 sm:py-20"
       id="current-roles"
-      aria-labelledby="roles-heading"
+      aria-labelledby={showHeading ? "roles-heading" : undefined}
     >
       <div className="section-shell">
-        <SectionHeading
-          id="roles-heading"
-          title="Roles & Leadership"
-          className="mb-10"
-        />
+        {showHeading && (
+          <SectionHeading
+            id="roles-heading"
+            title="Roles & Leadership"
+            className="mb-10"
+          />
+        )}
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {researchData.map((research, index) => (

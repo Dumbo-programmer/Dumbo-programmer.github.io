@@ -28,7 +28,7 @@ export default function AchievementsPage() {
       path="/achievements"
       eyebrow="Recognition"
     >
-      <AchievementsSection />
+      <AchievementsSection showHeading={false} />
     </SectionPage>
   );
 }

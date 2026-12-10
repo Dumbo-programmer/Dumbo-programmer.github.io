@@ -5,6 +5,7 @@ import {
   FaBookOpen,
   FaUsers,
   FaRocket,
+  FaRobot,
   FaSchool,
   FaPenFancy,
   FaClipboardList,
@@ -129,6 +130,19 @@ export const gallerySlides: GallerySlide[] = [
     date: "2026",
     caption:
       "Hosted the 8th Josephite Math Mania — one of the largest mathematical events in Bangladesh, uniting thousands of students across 25+ segments of competition, workshops, and celebration.",
+  },
+  {
+    id: "robotics-session",
+    image: "/sessions/ndsctnp2.png",
+    imageAlt:
+      "Tawhid Bin Omar leading a robotics session with students in Bangladesh, guiding hands-on building and problem solving.",
+    gradient: "from-cyan-900/80 via-slate-900/80 to-purple-900/80",
+    icon: <FaRobot className="text-5xl text-purple-300" />,
+    title: "Robotics Session",
+    organization: "Community Outreach Program",
+    date: "2025",
+    caption:
+      "Leading a robotics session where students explored hands-on building, logic, and problem solving.",
   },
 ];
 

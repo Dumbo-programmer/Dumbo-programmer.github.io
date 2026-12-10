@@ -9,7 +9,7 @@ import * as random from "maath/random/dist/maath-random.esm";
 const StarBackground = (props: any) => {
   const ref = useRef<any>(null);
   const [sphere] = useState(() =>
-    random.inSphere(new Float32Array(2500), { radius: 1.2 })
+    random.inSphere(new Float32Array(2500 * 3), { radius: 1.2 })
   );
 
   // Barely perceptible drift; the stars are ambience, not the main event.

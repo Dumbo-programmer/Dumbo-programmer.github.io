@@ -71,15 +71,25 @@ const socials = [
   },
 ];
 
-const Contact = () => {
+interface Props {
+  showHeading?: boolean;
+}
+
+const Contact = ({ showHeading = true }: Props) => {
   return (
-    <section className="w-full py-10" id="contact" aria-labelledby="contact-heading">
+    <section
+      className="w-full py-10"
+      id="contact"
+      aria-labelledby={showHeading ? "contact-heading" : undefined}
+    >
       <div className="mx-auto max-w-3xl">
-        <SectionHeading
-          id="contact-heading"
-          title="Contact"
-          description="collaborations, research conversations, or questions about free STEM resources."
-        />
+        {showHeading && (
+          <SectionHeading
+            id="contact-heading"
+            title="Contact"
+            description="collaborations, research conversations, or questions about free STEM resources."
+          />
+        )}
 
         <address className="not-italic mt-6 text-center">
           <a

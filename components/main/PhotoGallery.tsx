@@ -67,9 +67,9 @@ const PhotoCard = ({ photo, eager = false, seoOnly = false }: PhotoCardProps) =>
           src={photo.src}
           alt={photo.alt}
           title={photo.title}
-          fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-contain p-2 transition-transform duration-500 group-hover:scale-[1.03]"
+          width={photo.width}
+          height={photo.height}
+          className="h-full w-full object-contain p-2 transition-transform duration-500 group-hover:scale-[1.03]"
           loading={eager ? "eager" : "lazy"}
         />
       </div>

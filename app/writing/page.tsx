@@ -28,7 +28,7 @@ export default function WritingPage() {
       path="/writing"
       eyebrow="Journal"
     >
-      <Writing />
+      <Writing showHeading={false} />
     </SectionPage>
   );
 }

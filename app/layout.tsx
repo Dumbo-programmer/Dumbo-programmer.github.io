@@ -11,7 +11,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: {
-    default: "Tawhid Bin Omar — Physicist, Rust & STEM Educator",
+    default: "Tawhid Bin Omar — Problem Solver, Programmer & STEM Educator",
     template: "%s | Tawhid Bin Omar",
   },
   description:
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     google: "AIb87YBCHR0yYrFkkuFPNPX0ZM41iD8QODY06HZBC4Q",
   },
   openGraph: {
-    title: "Tawhid Bin Omar — Physicist, Rust & STEM Educator",
+    title: "Tawhid Bin Omar — Problem Solver, Programmer & STEM Educator",
     description:
       "Physics Olympiad champion, published researcher, and STEM educator building free learning resources in Bangladesh.",
     url: "https://tawhid.is-a.dev",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tawhid Bin Omar — Physicist, Rust & STEM Educator",
+    title: "Tawhid Bin Omar — Problem Solver, Programmer & STEM Educator",
     description:
       "Physics Olympiad champion, published researcher, and STEM educator building free learning resources in Bangladesh.",
     images: ["https://tawhid.is-a.dev/og-image.png"],
@@ -79,6 +79,7 @@ export default function RootLayout({
     <html lang="en">
       <body
         className={`${inter.className} overflow-x-hidden bg-ink`}
+        suppressHydrationWarning
       >
         <a
           href="#main-content"

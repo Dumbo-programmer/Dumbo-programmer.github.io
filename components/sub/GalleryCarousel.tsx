@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { HiChevronLeft, HiChevronRight } from "react-icons/hi";
 import Image from "next/image";
 import type { GallerySlide } from "@/constants/education";
@@ -11,37 +11,62 @@ interface GalleryCarouselProps {
   autoPlayInterval?: number;
 }
 
+const variants = {
+  enter: (direction: number) => ({
+    x: direction > 0 ? 260 : -260,
+    opacity: 0,
+  }),
+  center: { x: 0, opacity: 1 },
+  exit: (direction: number) => ({
+    x: direction > 0 ? -260 : 260,
+    opacity: 0,
+  }),
+};
+
 const GalleryCarousel = ({ slides, autoPlayInterval = 5000 }: GalleryCarouselProps) => {
-  const [current, setCurrent] = useState(0);
-  const [direction, setDirection] = useState(0);
+  const [[current, direction], setPage] = useState<[number, number]>([0, 0]);
   const [isPaused, setIsPaused] = useState(false);
-  const touchStartX = useRef(0);
-  const touchEndX = useRef(0);
-  const intervalRef = useRef<ReturnType<typeof setInterval>>();
+  const touchStartX = useRef<number | null>(null);
+  const timerRef = useRef<ReturnType<typeof setInterval>>();
 
   const slideCount = slides.length;
+  const safeCurrent = slideCount > 0 ? Math.min(current, slideCount - 1) : 0;
+
+  const paginate = useCallback(
+    (step: number) => {
+      if (slideCount <= 1) return;
+      setPage(([prev]) => [((prev + step) % slideCount + slideCount) % slideCount, step]);
+    },
+    [slideCount]
+  );
 
   const goTo = useCallback(
     (index: number) => {
-      setDirection(index > current ? 1 : -1);
-      setCurrent((index + slideCount) % slideCount);
+      if (slideCount <= 0) return;
+      const next = ((index % slideCount) + slideCount) % slideCount;
+      setPage(([prev]) => {
+        if (next === prev) return [prev, 0];
+        return [next, next > prev ? 1 : -1];
+      });
     },
-    [current, slideCount]
+    [slideCount]
   );
 
-  const goNext = useCallback(() => goTo(current + 1), [current, goTo]);
-  const goPrev = useCallback(() => goTo(current - 1), [current, goTo]);
-
   useEffect(() => {
-    if (!isPaused) {
-      intervalRef.current = setInterval(goNext, autoPlayInterval);
-    }
-    return () => clearInterval(intervalRef.current);
-  }, [isPaused, goNext, autoPlayInterval]);
+    if (isPaused || slideCount <= 1) return;
+    timerRef.current = setInterval(() => paginate(1), autoPlayInterval);
+    return () => clearInterval(timerRef.current);
+  }, [isPaused, paginate, autoPlayInterval, slideCount, safeCurrent]);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "ArrowLeft") goPrev();
-    if (e.key === "ArrowRight") goNext();
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      paginate(-1);
+    }
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      paginate(1);
+    }
   };
 
   const handleTouchStart = (e: React.TouchEvent) => {
@@ -49,27 +74,24 @@ const GalleryCarousel = ({ slides, autoPlayInterval = 5000 }: GalleryCarouselPro
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    touchEndX.current = e.changedTouches[0].clientX;
-    const diff = touchStartX.current - touchEndX.current;
-    if (Math.abs(diff) > 50) {
-      if (diff > 0) goNext();
-      else goPrev();
-    }
+    if (touchStartX.current === null) return;
+    const diff = touchStartX.current - e.changedTouches[0].clientX;
+    touchStartX.current = null;
+    if (Math.abs(diff) < 50) return;
+    paginate(diff > 0 ? 1 : -1);
   };
 
-  const variants = {
-    enter: (d: number) => ({ x: d > 0 ? 600 : -600, opacity: 0 }),
-    center: { x: 0, opacity: 1 },
-    exit: (d: number) => ({ x: d > 0 ? -600 : 600, opacity: 0 }),
-  };
+  if (slideCount === 0) return null;
 
-  const slide = slides[current];
+  const slide = slides[safeCurrent];
 
   return (
     <div
       className="group relative w-full overflow-hidden rounded-2xl border border-line bg-white/5 backdrop-blur-md"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
+      onFocus={() => setIsPaused(true)}
+      onBlur={() => setIsPaused(false)}
       onKeyDown={handleKeyDown}
       tabIndex={0}
       role="region"
@@ -77,11 +99,11 @@ const GalleryCarousel = ({ slides, autoPlayInterval = 5000 }: GalleryCarouselPro
       aria-label="Educational outreach gallery"
     >
       <div
-        className="relative h-[320px] sm:h-[400px] md:h-[480px] w-full"
+        className="relative h-[320px] w-full bg-ink/40 sm:h-[400px] md:h-[480px]"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
-        <AnimatePresence custom={direction} mode="wait">
+        <AnimatePresence custom={direction} initial={false} mode="wait">
           <motion.div
             key={slide.id}
             custom={direction}
@@ -89,21 +111,20 @@ const GalleryCarousel = ({ slides, autoPlayInterval = 5000 }: GalleryCarouselPro
             initial="enter"
             animate="center"
             exit="exit"
-            transition={{ duration: 0.5, ease: [0.32, 0.72, 0, 1] }}
+            transition={{ duration: 0.35, ease: [0.32, 0.72, 0, 1] }}
             className={`absolute inset-0 flex items-center justify-center bg-gradient-to-br ${slide.gradient}`}
             role="group"
             aria-roledescription="slide"
-            aria-label={`Slide ${current + 1} of ${slideCount}: ${slide.title}`}
+            aria-label={`Slide ${safeCurrent + 1} of ${slideCount}: ${slide.title}`}
           >
             {slide.image ? (
               <Image
                 src={slide.image}
                 alt={slide.imageAlt}
-                title={slide.title}
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 1200px"
-                priority={current === 0}
+                loading={safeCurrent === 0 ? "eager" : "lazy"}
               />
             ) : (
               <div className="absolute inset-0 flex items-center justify-center opacity-20">
@@ -113,51 +134,61 @@ const GalleryCarousel = ({ slides, autoPlayInterval = 5000 }: GalleryCarouselPro
 
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
 
-            <div className="relative z-10 self-end w-full p-6 sm:p-8 md:p-10">
-              <span className="inline-block text-xs uppercase tracking-widest text-purple-300 bg-purple-500/20 px-3 py-1 rounded-full mb-3 backdrop-blur-sm">
+            <div className="relative z-10 w-full self-end p-6 sm:p-8 md:p-10">
+              <span className="mb-3 inline-block rounded-full bg-purple-500/20 px-3 py-1 text-xs uppercase tracking-widest text-purple-300 backdrop-blur-sm">
                 {slide.organization}
               </span>
-              <span className="inline-block text-xs text-gray-400 ml-3">{slide.date}</span>
-              <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mt-2">
+              <span className="ml-3 inline-block text-xs text-gray-400">{slide.date}</span>
+              <h3 className="mt-2 text-xl font-bold text-white sm:text-2xl md:text-3xl">
                 {slide.title}
               </h3>
-              <p className="text-sm sm:text-base text-gray-300 mt-2 max-w-2xl leading-relaxed">
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-gray-300 sm:text-base">
                 {slide.caption}
               </p>
             </div>
           </motion.div>
         </AnimatePresence>
 
-        <button
-          onClick={goPrev}
-          className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/50 backdrop-blur-md text-white flex items-center justify-center opacity-0 group-hover:opacity-100 hover:bg-gradient-to-r hover:from-purple-600 hover:to-purple-700 transition-all duration-300 hover:shadow-glow"
-          aria-label="Previous slide"
-        >
-          <HiChevronLeft className="text-xl" aria-hidden="true" />
-        </button>
-        <button
-          onClick={goNext}
-          className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/50 backdrop-blur-md text-white flex items-center justify-center opacity-0 group-hover:opacity-100 hover:bg-gradient-to-r hover:from-purple-600 hover:to-purple-700 transition-all duration-300 hover:shadow-glow"
-          aria-label="Next slide"
-        >
-          <HiChevronRight className="text-xl" aria-hidden="true" />
-        </button>
+        {slideCount > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={() => paginate(-1)}
+              className="absolute left-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-md transition-all duration-300 hover:bg-gradient-to-r hover:from-purple-600 hover:to-purple-700 hover:shadow-glow group-hover:opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
+              aria-label="Previous slide"
+            >
+              <HiChevronLeft className="text-xl" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => paginate(1)}
+              className="absolute right-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-md transition-all duration-300 hover:bg-gradient-to-r hover:from-purple-600 hover:to-purple-700 hover:shadow-glow group-hover:opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
+              aria-label="Next slide"
+            >
+              <HiChevronRight className="text-xl" aria-hidden="true" />
+            </button>
+          </>
+        )}
       </div>
 
-      <div className="flex justify-center gap-2.5 py-4 bg-black/30 backdrop-blur-sm">
-        {slides.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => goTo(index)}
-            className={`rounded-full transition-all duration-500 ${
-              index === current
-                ? "w-8 h-2 bg-gradient-to-r from-purple-500 to-cyan-500 shadow-[0_0_8px_#a855f7]"
-                : "w-2 h-2 bg-gray-600/60 hover:bg-gray-400"
-            }`}
-            aria-label={`Go to slide ${index + 1}`}
-          />
-        ))}
-      </div>
+      {slideCount > 1 && (
+        <div className="flex justify-center gap-2.5 bg-black/30 py-4 backdrop-blur-sm">
+          {slides.map((item, index) => (
+            <button
+              type="button"
+              key={item.id}
+              onClick={() => goTo(index)}
+              className={`rounded-full transition-all duration-300 ${
+                index === safeCurrent
+                  ? "h-2 w-8 bg-gradient-to-r from-purple-500 to-cyan-500 shadow-[0_0_8px_#a855f7]"
+                  : "h-2 w-2 bg-gray-600/60 hover:bg-gray-400"
+              }`}
+              aria-label={`Go to slide ${index + 1}`}
+              aria-current={index === safeCurrent ? "true" : undefined}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 };
