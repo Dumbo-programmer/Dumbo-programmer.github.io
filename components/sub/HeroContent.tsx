@@ -6,9 +6,13 @@ import { fadeUp } from "@/utils/motion";
 import { SparklesIcon } from "@heroicons/react/24/solid";
 import Image from "next/image";
 import { requestTab } from "@/utils/tabs";
+import { impact, profile } from "@/constants/profile";
 
-const proofPoints =
-  "I'm a Bangladeshi student, aspiring physicist, and independent software developer passionate about aerospace engineering, applied mathematics, and scientific research. Through robotics, open-source projects, and STEM education initiatives, I work to make technical knowledge more accessible and build engineering opportunities in Bangladesh.";
+const proofMetrics = [
+  `${impact.projectsBuilt}+ projects`,
+  `${impact.toolUsers.toLocaleString()}+ tool users`,
+  `${impact.grepperDevelopers.toLocaleString()}+ developers helped`,
+];
 
 const HeroContent = () => {
   const prefersReducedMotion = useReducedMotion();
@@ -25,7 +29,7 @@ const HeroContent = () => {
         <motion.div variants={fadeUp} custom={0.04} className="flex">
           <span className="eyebrow">
             <SparklesIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
-            Physics &bull; Number Theory &bull; Competitive Programming &bull; STEM
+            Problem Solving &bull; Software &bull; STEM Education
           </span>
         </motion.div>
 
@@ -48,10 +52,26 @@ const HeroContent = () => {
         <motion.p
           variants={fadeUp}
           custom={0.2}
-          className="text-sm sm:text-base md:text-lg text-gray-300 max-w-[650px] leading-relaxed"
+          className="text-sm sm:text-base md:text-lg text-gray-300 max-w-[650px] leading-relaxed whitespace-pre-line"
         >
-          {proofPoints}
+          {profile.longBio}
         </motion.p>
+
+        <motion.div
+          variants={fadeUp}
+          custom={0.24}
+          className="flex flex-wrap gap-2"
+          aria-label="Key impact metrics"
+        >
+          {proofMetrics.map((metric) => (
+            <span
+              key={metric}
+              className="rounded-full border border-line bg-white/5 px-3 py-1 text-xs font-medium text-gray-300"
+            >
+              {metric}
+            </span>
+          ))}
+        </motion.div>
 
         <motion.div
           variants={fadeUp}
@@ -87,7 +107,7 @@ const HeroContent = () => {
           <div className="absolute inset-0 rounded-full bg-gradient-to-br from-purple-500/30 to-cyan-500/20 blur-2xl" />
           <Image
             src="/perimg/tawhid-bin-omar-headshot.png"
-            alt="Tawhid Bin Omar — Bangladeshi physicist, competitive programmer, and STEM educator"
+            alt="Tawhid Bin Omar — Bangladeshi problem solver, programmer, and STEM educator"
             title="Tawhid Bin Omar portrait"
             width={1024}
             height={1536}

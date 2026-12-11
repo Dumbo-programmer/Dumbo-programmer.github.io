@@ -13,6 +13,7 @@ import Reveal from "@/components/ui/Reveal";
 import StatCards from "@/components/sub/StatCards";
 import ImpactTimeline from "@/components/sub/ImpactTimeline";
 import InitiativeCards from "@/components/sub/InitiativeCards";
+import { impact, profile } from "@/constants/profile";
 
 const EducationImpactSection = () => {
   const jsonLd = {
@@ -23,7 +24,7 @@ const EducationImpactSection = () => {
         "@id": "https://tawhid.is-a.dev/#math-club",
         "name": "Josephite Math Club",
         "description":
-          "Mathematics and programming club led by President Tawhid Bin Omar, serving 700+ students through workshops, Olympiad mentoring, and national contests.",
+          `Mathematics and programming club led by President Tawhid Bin Omar — one of the biggest math clubs in Bangladesh. Directed ${impact.mathClubEvents} national events with ${impact.mathClubAttendees.toLocaleString()}+ attendees, trained ${impact.studentsTrained}+ students, and raised $${impact.sponsorUsd.toLocaleString()}+ in sponsors.`,
         "url": "https://tawhid.is-a.dev/roles",
       },
       {
@@ -89,16 +90,44 @@ const EducationImpactSection = () => {
                   className="animated-underline pb-0.5 text-purple-300 transition-colors hover:text-purple-200"
                 >
                   Open Problem Solving Library
+                </a>
+                , founded with Dr. MAH Khan, Head of Mathematics at BUET, is my answer:
+                free handouts, problem sets, articles, and research in mathematics,
+                physics, programming, and astronomy. I have authored{" "}
+                {impact.problemsAuthored.toLocaleString()}+ original problems across
+                competitions and camps, including {impact.libraryProblems}+ advanced
+                problems used by {impact.libraryStudents.toLocaleString()}+ users across
+                Bangladesh. As President of the Josephite Math Club — one of the
+                biggest math clubs in the country — I have directed{" "}
+                {impact.mathClubEvents} national events reaching{" "}
+                {impact.mathClubAttendees.toLocaleString()}+ people, trained{" "}
+                {impact.studentsTrained}+ students across {impact.workshops}+ workshops,
+                supported {impact.nationalMedals}+ national medalists, built a{" "}
+                {impact.mathClubReaders.toLocaleString()}+ reader community, and raised $
+                {impact.sponsorUsd.toLocaleString()}+ in sponsors. Outside the classroom, I
+                help developers through{" "}
+                <a
+                  href={profile.links.grepper}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="animated-underline pb-0.5 text-purple-300 transition-colors hover:text-purple-200"
+                >
+                  Grepper
                 </a>{" "}
-                is my answer: free handouts, problem sets, articles, and research in
-                mathematics, physics, programming, and astronomy. I have authored 1,000+
-                original problems across competitions and camps; the published library
-                currently holds 26 problem sets from one contributor. As President of the
-                Josephite Math Club, I lead programs serving 700+ students, mentor
-                Olympiad aspirants, and organize national contests including the 8th
-                Josephite Math Mania with 5,000+ participants. I measure impact not by
-                downloads, but by students who learn to attack unfamiliar problems with
-                confidence.
+                ({impact.grepperDevelopers.toLocaleString()}+ developers,{" "}
+                {impact.grepperBugs.toLocaleString()}+ bugs solved) and write technical
+                articles on{" "}
+                <a
+                  href={profile.links.devto}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="animated-underline pb-0.5 text-purple-300 transition-colors hover:text-purple-200"
+                >
+                  Dev.to
+                </a>{" "}
+                ({impact.devtoArticles}+ articles, {impact.devtoReaders.toLocaleString()}+
+                readers). I measure impact not by downloads, but by students who learn to
+                attack unfamiliar problems with confidence.
               </p>
             </div>
           </article>

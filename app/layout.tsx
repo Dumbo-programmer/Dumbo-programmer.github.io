@@ -6,16 +6,48 @@ import Navbar from "@/components/main/Navbar";
 import Footer from "@/components/main/Footer";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import MotionProvider from "@/components/main/MotionProvider";
+import { impact } from "@/constants/profile";
 
 const inter = Inter({ subsets: ["latin"] });
+
+const siteDescription = `Problem solver, programmer, and STEM educator from Dhaka, Bangladesh. ${impact.projectsBuilt}+ projects over ${impact.yearsBuilding} years, STEM tools used by ${impact.toolUsers.toLocaleString()}+ people, a math engine used by ${impact.mathEngineStudents.toLocaleString()}+ university students, and the Open Problem Solving Library serving ${impact.libraryStudents.toLocaleString()}+ users. Helped ${impact.grepperDevelopers.toLocaleString()}+ developers fix ${impact.grepperBugs.toLocaleString()}+ bugs via Grepper.`;
 
 export const metadata: Metadata = {
   title: {
     default: "Tawhid Bin Omar — Problem Solver, Programmer & STEM Educator",
     template: "%s | Tawhid Bin Omar",
   },
-  description:
-    "Physics Olympiad champion, published researcher, and STEM educator building free problem-solving resources for 700+ students in Bangladesh.",
+  description: siteDescription,
+  keywords: [
+    "Tawhid Bin Omar",
+    "Dumbo-programmer",
+    "problem solver",
+    "programmer",
+    "STEM educator",
+    "Bangladesh developer",
+    "Dhaka software engineer",
+    "Open Problem Solving Library",
+    "Dr. MAH Khan BUET",
+    "Grepper developer answers",
+    "Dev.to technical writer",
+    "Josephite Math Club",
+    "Ongko",
+    "Team Nokkhotropoth",
+    "Hack Club robotics",
+    "Rust libraries",
+    "math engine",
+    "STEM tools",
+    "Olympiad training",
+    "Physics Olympiad",
+    "Bangladesh Physics Olympiad",
+    "BdPhO",
+    "BdMO",
+    "STEM education Bangladesh",
+    "open educational resources",
+    "technical writing",
+    "game development",
+    "assistive robotics",
+  ],
   authors: [{ name: "Tawhid Bin Omar", url: "https://tawhid.is-a.dev" }],
   creator: "Tawhid Bin Omar",
   publisher: "Tawhid Bin Omar",
@@ -42,8 +74,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Tawhid Bin Omar — Problem Solver, Programmer & STEM Educator",
-    description:
-      "Physics Olympiad champion, published researcher, and STEM educator building free learning resources in Bangladesh.",
+    description: siteDescription,
     url: "https://tawhid.is-a.dev",
     siteName: "Tawhid Bin Omar — Open Problem Solving Library",
     images: [{ url: "https://tawhid.is-a.dev/og-image.png", width: 1200, height: 630, alt: "Tawhid Bin Omar — portfolio" }],
@@ -54,8 +85,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Tawhid Bin Omar — Problem Solver, Programmer & STEM Educator",
-    description:
-      "Physics Olympiad champion, published researcher, and STEM educator building free learning resources in Bangladesh.",
+    description: siteDescription,
     images: ["https://tawhid.is-a.dev/og-image.png"],
     creator: "@tawhid_omar",
   },

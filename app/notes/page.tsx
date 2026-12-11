@@ -3,6 +3,7 @@ import React, { useState, useMemo, useEffect } from "react";
 import { featuredResources, librarySubjects } from "@/constants/library";
 import type { LibraryResource, ResourceType } from "@/constants/library";
 import { FaSearch, FaTimes } from "react-icons/fa";
+import { impact, profile } from "@/constants/profile";
 
 const SUBJECT_IDS = librarySubjects.map((s) => ({
   label: s.title,
@@ -380,9 +381,12 @@ export default function NotesPage() {
       {
         "@type": "EducationalOrganization",
         "name": "Open Problem Solving Library",
-        "description": "Free mathematics, physics, competitive programming, and astronomy resources for learners, educators, and Olympiad students in Bangladesh.",
+        "description": `Free mathematics, physics, competitive programming, and astronomy resources for learners, educators, and Olympiad students in Bangladesh. Founded by Tawhid Bin Omar with ${impact.librarySupervisor}; ${impact.libraryProblems}+ advanced problems used by ${impact.libraryStudents.toLocaleString()}+ users across Bangladesh.`,
         "url": "https://tawhid.is-a.dev/notes",
         "sameAs": ["https://tawhid.is-a.dev"],
+        "foundingDate": "2026",
+        "founder": { "@type": "Person", "name": profile.name, "url": "https://tawhid.is-a.dev" },
+        "numberOfStudents": impact.libraryStudents,
         "knowsAbout": ["Mathematics", "Physics", "Computer Science", "Competitive Programming", "Astronomy", "STEM Education", "Olympiad Preparation", "Problem Solving"],
         "educationalLevel": ["Beginner", "Intermediate", "Advanced"],
         "audience": { "@type": "Audience", "audienceType": ["Students", "Educators", "Olympiad Participants", "Researchers", "Parents", "Self-learners"] },
@@ -403,7 +407,7 @@ export default function NotesPage() {
       {
         "@type": "CollectionPage",
         "name": "Open Problem Solving Library",
-        "description": "A comprehensive open-access library of educational resources including problem sets, olympiad training materials, research papers, and learning guides in mathematics, physics, competitive programming, and astronomy for Bangladesh and beyond.",
+        "description": `A comprehensive open-access library of educational resources including ${impact.libraryProblems}+ advanced problems, problem sets, olympiad training materials, research papers, and learning guides in mathematics, physics, competitive programming, and astronomy — used by ${impact.libraryStudents.toLocaleString()}+ users across Bangladesh.`,
         "url": "https://tawhid.is-a.dev/notes",
         "isPartOf": { "@type": "WebSite", "name": "Open Problem Solving Library", "url": "https://tawhid.is-a.dev" },
         "inLanguage": ["en", "bn"],
@@ -460,10 +464,69 @@ export default function NotesPage() {
             Open Problem Solving Library
           </h1>
           <p className="text-gray-500 text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
-            Free mathematics, physics, competitive programming, and astronomy resources for learners,
-            educators, and Olympiad students.
+            Founded by Tawhid Bin Omar with {impact.librarySupervisor}. Free mathematics,
+            physics, competitive programming, and astronomy resources for learners,
+            educators, and Olympiad students — {impact.libraryProblems}+ advanced problems
+            used by {impact.libraryStudents.toLocaleString()}+ users across Bangladesh.
           </p>
         </div>
+
+        {/* About */}
+        <article
+          className="mx-auto mb-10 max-w-4xl card-surface p-6 sm:p-8"
+          aria-labelledby="library-about-heading"
+        >
+          <h2
+            id="library-about-heading"
+            className="mb-4 text-xl font-semibold text-white"
+          >
+            About the Library
+          </h2>
+          <div className="space-y-4 text-sm leading-7 text-gray-300 sm:text-base sm:leading-8">
+            <p>
+              I&apos;ve loved solving problems since childhood. I was always drawn
+              to unfamiliar questions, the kind that made me sit down and try
+              different approaches until something clicked. But growing up, I
+              rarely had proper guidelines or structured resources to learn from.
+              So I figured things out on my own, often going into problems
+              blindly, learning through trial and error, and making notes along
+              the way so I could understand what I&apos;d learned and revisit it
+              later.
+            </p>
+            <p>
+              Those notes gradually became something more. As I became
+              increasingly involved in the Mathematics Olympiad circuit in
+              Bangladesh, I started writing handouts, problem sets, and articles
+              for training sessions, workshops, and competitions. I wanted to
+              document not just solutions, but the ideas, techniques,
+              observations, and ways of thinking that I had picked up through
+              years of solving problems and participating in Olympiads.
+            </p>
+            <p>
+              The Open Problem Solving Library grew out of that practice. Founded
+              with Dr. Md. Abdul Hakim Khan, Head of Mathematics at BUET, it is an
+              attempt to bring together much of what I&apos;ve learned and
+              created over the years, making it freely accessible to students who
+              might otherwise have to figure everything out on their own.
+            </p>
+            <p>
+              The library contains handouts, problem collections, articles, and
+              learning resources spanning mathematics, physics, programming, and
+              astronomy. Much of its material comes directly from my experiences
+              at Olympiads, training camps, workshops, and teaching sessions. Some
+              resources are adaptations of lessons I&apos;ve learned, while
+              others are original problems and explorations developed along the
+              way.
+            </p>
+            <p>
+              I hope this library can give other students something I often wished
+              I had growing up: a place to start, a direction to explore, and
+              enough material to keep asking better questions. Everything
+              I&apos;ve learned shouldn&apos;t have to be learned from scratch by
+              someone else.
+            </p>
+          </div>
+        </article>
 
         {/* Search */}
         <div className="max-w-md mx-auto mb-6">

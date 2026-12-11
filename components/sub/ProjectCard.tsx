@@ -1,4 +1,5 @@
 import ContentCard, { Chip, MediaPanel } from "@/components/ui/ContentCard";
+import { linkForTag } from "@/constants/profile";
 
 interface Props {
   src: string;
@@ -8,6 +9,8 @@ interface Props {
   tags?: string[];
   link: string;
   linkLabel?: string;
+  repo?: string;
+  repoLabel?: string;
   secondaryLink?: string;
   secondaryLinkLabel?: string;
   purpose?: string;
@@ -24,6 +27,8 @@ const ProjectCard = ({
   tags = [],
   link,
   linkLabel,
+  repo,
+  repoLabel,
   secondaryLink,
   secondaryLinkLabel,
   purpose,
@@ -31,13 +36,14 @@ const ProjectCard = ({
   users,
   className,
 }: Props) => {
-  const hasSecondaryLink = Boolean(secondaryLink);
+  const primaryHref = link && link !== "#" ? link : repo;
+  const hasActions = Boolean(
+    (link && link !== "#") || repo || secondaryLink
+  );
 
   return (
     <ContentCard
       title={title}
-      href={hasSecondaryLink ? undefined : link}
-      ariaLabel={`View ${title} project details`}
       className={className}
       media={
         <MediaPanel
@@ -53,12 +59,25 @@ const ProjectCard = ({
       }
     >
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-base font-semibold leading-snug text-white">{title}</h3>
+        <h3 className="text-base font-semibold leading-snug text-white">
+          {primaryHref ? (
+            <a
+              href={primaryHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-purple-300"
+            >
+              {title}
+            </a>
+          ) : (
+            title
+          )}
+        </h3>
 
         {tags.length > 0 && (
           <div className="mt-3 flex flex-wrap gap-1.5">
             {tags.map((tag, index) => (
-              <Chip key={index} accent>
+              <Chip key={index} accent href={linkForTag(tag)}>
                 {tag}
               </Chip>
             ))}
@@ -89,7 +108,7 @@ const ProjectCard = ({
           </div>
         )}
 
-        {hasSecondaryLink && (
+        {hasActions && (
           <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t border-white/5 pt-4 text-xs font-semibold">
             {link && link !== "#" && (
               <a
@@ -101,14 +120,26 @@ const ProjectCard = ({
                 {linkLabel ?? "Open project"}
               </a>
             )}
-            <a
-              href={secondaryLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-cyan-300 transition-colors hover:text-cyan-200"
-            >
-              {secondaryLinkLabel ?? "Open link"}
-            </a>
+            {repo && (
+              <a
+                href={repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-cyan-300 transition-colors hover:text-cyan-200"
+              >
+                {repoLabel ?? "Source on GitHub"}
+              </a>
+            )}
+            {secondaryLink && (
+              <a
+                href={secondaryLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-cyan-300 transition-colors hover:text-cyan-200"
+              >
+                {secondaryLinkLabel ?? "Open link"}
+              </a>
+            )}
           </div>
         )}
       </div>

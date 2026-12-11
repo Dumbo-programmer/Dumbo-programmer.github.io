@@ -12,17 +12,17 @@ export const personalPhotos: GalleryPhoto[] = [
   {
     src: "/perimg/tawhid-bin-omar-portrait.png",
     title: "Tawhid Bin Omar — Portrait",
-    alt: "Tawhid Bin Omar, Bangladeshi physicist and competitive programmer, portrait photo",
+    alt: "Tawhid Bin Omar, Bangladeshi problem solver, programmer, and STEM educator, portrait photo",
     caption:
-      "Tawhid Bin Omar — aspiring physicist, number theory enthusiast, competitive programmer, and STEM educator from Dhaka, Bangladesh.",
-    keywords: ["Tawhid Bin Omar", "Bangladeshi physicist", "competitive programmer", "STEM educator", "Dhaka"],
+      "Tawhid Bin Omar — problem solver, programmer, and STEM educator from Dhaka, Bangladesh.",
+    keywords: ["Tawhid Bin Omar", "Bangladeshi problem solver", "programmer", "STEM educator", "Dhaka"],
     width: 1600,
     height: 1200,
   },
   {
     src: "/perimg/tawhid-bin-omar-profile.png",
     title: "Tawhid Bin Omar — Profile Photo",
-    alt: "Tawhid Bin Omar profile photo — aspiring physicist, number theory enthusiast and STEM educator",
+    alt: "Tawhid Bin Omar profile photo — problem solver, programmer, and STEM educator",
     caption:
       "Profile of Tawhid Bin Omar, founder of the Open Problem Solving Library and Physics Olympiad champion.",
     keywords: ["Tawhid Bin Omar", "profile photo", "Open Problem Solving Library", "Physics Olympiad"],
@@ -179,6 +179,76 @@ export const sessionPhotos: GalleryPhoto[] = [
     keywords: ["Tawhid Bin Omar", "STEM workshop", "mathematics", "physics", "Bangladesh", "problem solving"],
     width: 1365,
     height: 910,
+  },
+  {
+    src: "/sessions/tnp.png",
+    title: "Tawhid Bin Omar — Team Nokkhotropoth",
+    alt: "Team Nokkhotropoth, co-founded by Tawhid Bin Omar, posing together in Bangladesh — a student STEM and robotics team building assistive technology and autonomous systems.",
+    caption:
+      "Team Nokkhotropoth — a student engineering team co-founded by Tawhid Bin Omar to build assistive robotics and autonomous systems.",
+    keywords: ["Tawhid Bin Omar", "Team Nokkhotropoth", "STEM team", "robotics", "Bangladesh", "Hack Club"],
+    width: 1600,
+    height: 1067,
+  },
+  {
+    src: "/sessions/tnp2.png",
+    title: "Team Nokkhotropoth — Building an Autonomous Drone",
+    alt: "Members of Team Nokkhotropoth building an autonomous drone with a self-positioning system — a student robotics team co-founded by Tawhid Bin Omar working on autonomous navigation hardware in Bangladesh.",
+    caption:
+      "Members of Team Nokkhotropoth building an autonomous drone with self positioning system.",
+    keywords: ["Team Nokkhotropoth", "autonomous drone", "self positioning system", "robotics", "Tawhid Bin Omar", "Bangladesh"],
+    width: 2048,
+    height: 1366,
+  },
+  {
+    src: "/sessions/uiu.png",
+    title: "Tawhid Bin Omar — CanSat Competition Interview at United International University",
+    alt: "Tawhid Bin Omar giving a CanSat competition interview at United International University in Dhaka, Bangladesh — discussing the student-built CanSat and its mission.",
+    caption:
+      "Giving a CanSat competition interview at United International University, discussing the design and mission of a student-built CanSat.",
+    keywords: ["Tawhid Bin Omar", "CanSat competition", "United International University", "UIU", "CanSat interview", "Bangladesh"],
+    width: 1165,
+    height: 767,
+  },
+  {
+    src: "/sessions/vp.png",
+    title: "Tawhid Bin Omar — Vice President, Josephite Math Club",
+    alt: "Tawhid Bin Omar serving as Vice President of the Josephite Math Club at St. Joseph Higher Secondary School in Dhaka, Bangladesh — leading academic programs and national mathematics events.",
+    caption:
+      "Serving as Vice President of the Josephite Math Club, leading academics and national mathematics events at St. Joseph Higher Secondary School.",
+    keywords: ["Tawhid Bin Omar", "Vice President", "Josephite Math Club", "St. Joseph Higher Secondary School", "Dhaka", "student leadership"],
+    width: 1080,
+    height: 1350,
+  },
+  {
+    src: "/sessions/president.png",
+    title: "Tawhid Bin Omar — President, Josephite Math Club",
+    alt: "Tawhid Bin Omar serving as President of the Josephite Math Club at St. Joseph Higher Secondary School in Dhaka, Bangladesh — leading one of the largest student mathematics clubs in the country.",
+    caption:
+      "Serving as President of the Josephite Math Club, one of the largest student mathematics clubs in Bangladesh.",
+    keywords: ["Tawhid Bin Omar", "President", "Josephite Math Club", "St. Joseph Higher Secondary School", "Dhaka", "student leadership"],
+    width: 514,
+    height: 720,
+  },
+  {
+    src: "/sessions/image.png",
+    title: "Josephite Math Club — Management Team",
+    alt: "The Josephite Math Club management team at St. Joseph Higher Secondary School in Dhaka, Bangladesh, including President Tawhid Bin Omar — student leaders organizing national mathematics events.",
+    caption:
+      "The Josephite Math Club management team, the student leaders behind national mathematics events at St. Joseph Higher Secondary School.",
+    keywords: ["Josephite Math Club", "management team", "Tawhid Bin Omar", "St. Joseph Higher Secondary School", "Dhaka", "mathematics events"],
+    width: 960,
+    height: 1280,
+  },
+  {
+    src: "/sessions/bdoaanatimg.png",
+    title: "Tawhid Bin Omar — BDOAA National Event",
+    alt: "Tawhid Bin Omar at a BDOAA national event in Bangladesh — representing the Bangladesh Olympiad community at a national gathering of Olympiad organizers, educators, and student achievers.",
+    caption:
+      "At the BDOAA national event, joining Bangladesh's Olympiad community of organizers, educators, and student achievers.",
+    keywords: ["Tawhid Bin Omar", "BDOAA", "Bangladesh Olympiad", "national event", "Olympiad community", "Bangladesh"],
+    width: 1536,
+    height: 2048,
   },
 ];
 

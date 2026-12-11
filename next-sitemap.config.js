@@ -8,12 +8,12 @@ const photoImages = [
   {
     src: "/perimg/tawhid-bin-omar-portrait.png",
     title: "Tawhid Bin Omar — Portrait",
-    caption: "Tawhid Bin Omar, Bangladeshi physicist and competitive programmer, portrait photo.",
+    caption: "Tawhid Bin Omar, Bangladeshi problem solver, programmer, and STEM educator, portrait photo.",
   },
   {
     src: "/perimg/tawhid-bin-omar-profile.png",
     title: "Tawhid Bin Omar — Profile Photo",
-    caption: "Tawhid Bin Omar profile photo — aspiring physicist, number theory enthusiast and STEM educator.",
+    caption: "Tawhid Bin Omar profile photo — problem solver, programmer, and STEM educator.",
   },
   {
     src: "/perimg/tawhid-bin-omar-headshot.png",
@@ -23,7 +23,7 @@ const photoImages = [
   {
     src: "/perimg/tawhid-bin-omar-portrait-2.jpg",
     title: "Tawhid Bin Omar — Portrait",
-    caption: "Portrait photo of Tawhid Bin Omar, competitive programmer and problem solver from Bangladesh.",
+    caption: "Portrait photo of Tawhid Bin Omar, problem solver, programmer, and STEM educator from Bangladesh.",
   },
   {
     src: "/perimg/tawhid-bin-omar-photo-2025.png",
@@ -33,7 +33,7 @@ const photoImages = [
   {
     src: "/perimg/tawhid-bin-omar-photo-2026.png",
     title: "Tawhid Bin Omar — Photo 2026",
-    caption: "Photo of Tawhid Bin Omar taken in 2026 — competitive programmer and problem solver.",
+    caption: "Photo of Tawhid Bin Omar taken in 2026 — problem solver, programmer, and STEM educator.",
   },
   {
     src: "/sessions/tawhid-bin-omar-math-workshop.png",
@@ -90,6 +90,41 @@ const photoImages = [
     title: "Tawhid Bin Omar — STEM Teaching Session 5",
     caption: "Tawhid Bin Omar wrapping up a mathematics and science workshop for students in Bangladesh.",
   },
+  {
+    src: "/sessions/tnp.png",
+    title: "Tawhid Bin Omar — Team Nokkhotropoth",
+    caption: "Team Nokkhotropoth, co-founded by Tawhid Bin Omar to build assistive robotics and autonomous systems in Bangladesh.",
+  },
+  {
+    src: "/sessions/tnp2.png",
+    title: "Team Nokkhotropoth — Building an Autonomous Drone",
+    caption: "Members of Team Nokkhotropoth building an autonomous drone with self positioning system.",
+  },
+  {
+    src: "/sessions/uiu.png",
+    title: "Tawhid Bin Omar — CanSat Competition Interview at United International University",
+    caption: "Tawhid Bin Omar giving a CanSat competition interview at United International University in Dhaka, Bangladesh.",
+  },
+  {
+    src: "/sessions/vp.png",
+    title: "Tawhid Bin Omar — Vice President, Josephite Math Club",
+    caption: "Tawhid Bin Omar serving as Vice President of the Josephite Math Club at St. Joseph Higher Secondary School.",
+  },
+  {
+    src: "/sessions/president.png",
+    title: "Tawhid Bin Omar — President, Josephite Math Club",
+    caption: "Tawhid Bin Omar serving as President of the Josephite Math Club, one of the largest student mathematics clubs in Bangladesh.",
+  },
+  {
+    src: "/sessions/image.png",
+    title: "Josephite Math Club — Management Team",
+    caption: "The Josephite Math Club management team at St. Joseph Higher Secondary School in Dhaka, Bangladesh.",
+  },
+  {
+    src: "/sessions/bdoaanatimg.png",
+    title: "Tawhid Bin Omar — BDOAA National Event",
+    caption: "Tawhid Bin Omar at a BDOAA national event with Bangladesh's Olympiad community.",
+  },
 ];
 
 const photoImageBySrc = new Map(photoImages.map((image) => [image.src, image]));
@@ -100,13 +135,13 @@ const identityImages = [
     src: "/tawhid.png",
     title: "Tawhid Bin Omar — Profile Photo",
     caption:
-      "Official profile photo of Tawhid Bin Omar, Bangladeshi physicist, competitive programmer, and STEM educator.",
+      "Official profile photo of Tawhid Bin Omar, Bangladeshi problem solver, programmer, and STEM educator.",
   },
   {
     src: "/og-image.png",
     title: "Tawhid Bin Omar — Portfolio Preview",
     caption:
-      "Preview image for the portfolio of Tawhid Bin Omar — aspiring physicist, competitive programmer, and STEM educator.",
+      "Preview image for the portfolio of Tawhid Bin Omar — problem solver, programmer, and STEM educator.",
   },
 ];
 

@@ -7,6 +7,7 @@ const achievementData: {
   title: string;
   description: string;
   imageAlt?: string;
+  link?: string;
 }[] = [
   {
     src: "/bdpho.png",
@@ -79,25 +80,37 @@ const achievementData: {
   },
   {
     src: "/certis/bdoc.png",
-    title: "BDOC Chemistry Olympiad",
-    description: "Finalist.",
+    title: "Bangladesh Chemistry Olympiad & Stockholm Junior Water Prize",
+    description:
+      "National finalist in the Bangladesh Chemistry Olympiad (BDOC) and the Stockholm Junior Water Prize.",
     imageAlt:
-      "BDOC Chemistry Olympiad finalist certificate for Tawhid Bin Omar",
+      "Bangladesh Chemistry Olympiad and Stockholm Junior Water Prize national finalist certificate for Tawhid Bin Omar",
   },
   {
     src: "/certis/nasac.png",
-    title: "NASA Space Apps Challenge",
-    description: "Exoplanet AI Model.",
+    title: "NASA Space Apps Challenge 2025 — Exoplanet Detection AI",
+    description:
+      "Exoplanet detection AI model. Built the physics, abstract, model selection, and UI.",
     imageAlt:
-      "NASA Space Apps Challenge exoplanet AI model certificate for Tawhid Bin Omar",
+      "NASA Space Apps Challenge 2025 exoplanet detection AI model certificate for Tawhid Bin Omar",
   },
   {
     src: "/nsac.png",
-    title: "NASA Space Apps Challenge 2026 — Global Finalists",
+    title: "AstraFlame — NASA Space Apps Challenge 2026 Global Finalists",
     description:
-      "Global finalists in the NASA Space Apps Challenge 2026. Responsible for the physics, abstract, model selection, and UI.",
+      "Global Finalists in NASA Space Apps 2026 for Team Agnishikha's AstraFlame project in the Flame in Freefall challenge. Created the entire idea, abstract, and UI.",
     imageAlt:
-      "NASA Space Apps Challenge 2026 global finalists graphic — physics, abstract, model selection, and UI contributor",
+      "AstraFlame NASA Space Apps Challenge 2026 global finalists graphic — idea, abstract, and UI creator",
+    link: "https://github.com/Dumbo-programmer/NASA-Space-Apps-2026",
+  },
+  {
+    src: "/deadboot-harvest.webp",
+    title: "Hack Club Harvest — 68th Place",
+    description:
+      "DeadBoot, a short puzzle platformer built for Hack Club Harvest, was rated 68th in the global event.",
+    imageAlt:
+      "DeadBoot gameplay screenshot — rated 68th at Hack Club Harvest",
+    link: "https://indie.fabless-bridge.ai/deadboot/",
   },
   {
     src: "/lc.png",
@@ -135,6 +148,7 @@ const Achievements = () => {
                 title={achievement.title}
                 description={achievement.description}
                 imageAlt={achievement.imageAlt}
+                link={achievement.link}
               />
             </Reveal>
           ))}

@@ -11,6 +11,7 @@ import {
   FaSquareRootAlt,
   FaUsers,
 } from "react-icons/fa";
+import { impact } from "@/constants/profile";
 
 export type ResourceType =
   | "article"
@@ -202,5 +203,6 @@ export const platformStats = [
   { label: "Handouts", value: countByType("handout") + countByType("notes"), icon: <FaBookOpen /> },
   { label: "Research", value: countByType("research"), icon: <FaFlask /> },
   { label: "Books", value: countByType("book"), icon: <FaBook /> },
-  { label: "Library contributors", value: 1, icon: <FaUsers /> },
+  { label: "Advanced problems", value: impact.libraryProblems, icon: <FaSquareRootAlt /> },
+  { label: "Users reached", value: impact.libraryStudents, icon: <FaUsers /> },
 ];

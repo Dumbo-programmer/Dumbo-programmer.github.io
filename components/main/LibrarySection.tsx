@@ -3,6 +3,7 @@ import React from "react";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
 import { platformStats, featuredResources } from "@/constants/library";
+import { impact } from "@/constants/profile";
 
 const LibrarySection = () => {
   return (
@@ -15,7 +16,7 @@ const LibrarySection = () => {
         <SectionHeading
           id="library-heading"
           title="Open Problem Solving Library"
-          description="Built so that no student in Bangladesh is held back by the cost of educational resources. Free, open-access, always."
+          description={`Founded by Tawhid Bin Omar with ${impact.librarySupervisor}. Born from years of Olympiad notes, handouts, and problem sets, it brings free mathematics, physics, programming, and astronomy resources to ${impact.libraryStudents.toLocaleString()}+ users — so the next student does not have to learn everything from scratch.`}
           className="mb-10"
         />
 

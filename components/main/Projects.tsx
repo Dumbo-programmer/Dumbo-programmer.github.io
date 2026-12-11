@@ -12,6 +12,8 @@ const projectData: {
   tags?: string[];
   link: string;
   linkLabel?: string;
+  repo?: string;
+  repoLabel?: string;
   secondaryLink?: string;
   secondaryLinkLabel?: string;
   purpose?: string;
@@ -19,11 +21,93 @@ const projectData: {
   users?: string;
 }[] = [
   {
+    typeA: "image",
+    src: "/calcora.png",
+    title: "Calcora",
+    link: "https://github.com/Dumbo-programmer/Calcora",
+    linkLabel: "View Calcora on GitHub",
+    description:
+      "An open-source STEM tooling suite built over 9 years around the Calcora symbolic math engine: step-by-step differentiation, integration, and linear algebra, Python-for-Teachers/Students/Employees curricula, scientific calculators, unit converters, and classroom utilities.",
+    purpose:
+      "Give students and teachers transparent, self-hostable tools that show why an answer works instead of hiding the steps.",
+    impact:
+      "STEM tools used by 15,000+ people; the Calcora math engine is used by 1,000+ university students; v0.3.0 production release with teacher mode, KaTeX preview, and accessibility improvements.",
+    users:
+      "University students, school teachers, self-learners, and developers who need open, inspectable STEM tooling.",
+    tags: ["Python", "Rust", "Mathematics", "Software", "Education", "SymPy"],
+  },
+  {
+    typeA: "image",
+    src: "/dev.png",
+    title: "Dev.to — Technical Writing for Developers",
+    link: "https://dev.to/dumboprogrammer",
+    linkLabel: "Read on Dev.to",
+    description:
+      "Five years of technical writing on one of the largest community-driven developer platforms, explaining programming, debugging, and tooling to a global audience.",
+    purpose:
+      "Turn the debugging lessons from 250+ projects into explanations other developers can reuse.",
+    impact:
+      "50+ technical articles reaching 93,000+ readers; 2,200+ followers; 95,668 post views; 1,047 reactions; 142 comments across 56 posts.",
+    users:
+      "Developers worldwide looking for practical, example-driven explanations of programming and debugging concepts.",
+    tags: ["Technical Writing", "JavaScript", "Python", "Debugging", "Developer Education"],
+  },
+  {
+    typeA: "image",
+    src: "/grepper.jpeg",
+    title: "Grepper — Developer Answers at Scale",
+    link: "https://www.grepper.com/",
+    linkLabel: "Visit Grepper",
+    description:
+      "A long-running contribution stream of code answers and debugging explanations for the Grepper developer community.",
+    purpose:
+      "Make the fix discoverable the moment another developer hits the same error.",
+    impact:
+      "Enabled 54,000+ developers to fix 85,000+ programming bugs through contributed answers.",
+    users:
+      "Developers searching for fast, working solutions to real errors and programming problems.",
+    tags: ["Developer Education", "Debugging", "JavaScript", "Python", "Open Source"],
+  },
+  {
+    typeA: "image",
+    src: "/certis/nasac.png",
+    title: "NASA Space Apps Challenge 2025 — Exoplanet Detection AI",
+    link: "#",
+    description:
+      "An exoplanet detection AI model built for the NASA Space Apps Challenge 2025, using machine learning and physics-informed model selection to identify and characterize exoplanets from astronomical datasets.",
+    purpose:
+      "Apply physics and model selection to real open science data, and make exoplanet detection accessible through a clear interface.",
+    impact:
+      "Built the physics, abstract, model selection, and UI for the exoplanet detection AI model.",
+    users:
+      "Researchers, students, and space-science enthusiasts exploring exoplanet detection.",
+    tags: ["NASA", "Exoplanet Detection", "Machine Learning", "Physics", "Astronomy"],
+  },
+  {
+    typeA: "image",
+    src: "/nsac.png",
+    title: "AstraFlame — NASA Space Apps Challenge 2026 Global Finalists",
+    link: "https://github.com/Dumbo-programmer/NASA-Space-Apps-2026",
+    linkLabel: "View on GitHub",
+    repo: "https://github.com/Dumbo-programmer/NASA-Space-Apps-2026",
+    description:
+      "Team Agnishikha's NASA Space Apps Challenge 2026 (Dhaka) project for the “Flame in Freefall: AI-Powered Fire Safety Insights from Microgravity Combustion Data” challenge. AstraFlame unifies NASA microgravity combustion experiments from the ISS and Cygnus vehicles — spread across separate investigations, file formats, and papers — into one interface.",
+    purpose:
+      "Make decades of NASA microgravity fire-safety research accessible and usable instead of scattered across disconnected datasets.",
+    impact:
+      "Global Finalists in NASA Space Apps 2026. Created the entire idea, abstract, and UI. AstraFlame estimates flame spread rate, extinction behavior, soot and smoke output, and smoke particle size from oxygen, pressure, airflow, and material inputs — with error bands, linked NASA evidence, and warnings when a condition falls outside the NASA data used.",
+    users:
+      "Researchers, fire-safety engineers, students, and space-science communicators exploring combustion in microgravity.",
+    tags: ["NASA", "Microgravity Combustion", "Fire Safety", "AI", "Physics"],
+  },
+  {
     typeA: "video",
     src: "https://indie.fabless-bridge.ai/media/deadboot.mp4",
     title: "DeadBoot",
     link: "https://indie.fabless-bridge.ai/deadboot/",
     linkLabel: "View showcase",
+    repo: "https://github.com/Dumbo-programmer/Deadboot",
+    repoLabel: "Source on GitHub",
     secondaryLink: "https://tawhidzip.itch.io/deadboot",
     secondaryLinkLabel: "Play on itch.io",
     description:
@@ -31,7 +115,7 @@ const projectData: {
     purpose:
       "Turn failure into a mechanic: every death becomes a tool and changes the room, so players learn by experimenting instead of simply restarting.",
     impact:
-      "Released as a free HTML5 game and submitted to Hack Club Harvest. Includes a Custom Level Builder with saved slots and a Parkour mode, and plays on desktop keyboards and landscape touch devices.",
+      "Rated 68th in Hack Club Harvest. Released as a free HTML5 game with a Custom Level Builder with saved slots and a Parkour mode; plays on desktop keyboards and landscape touch devices.",
     users:
       "Players who enjoy short, experimental puzzle-platformers and game designers exploring death-as-mechanic ideas.",
     tags: ["HTML5", "Puzzle Platformer", "Game Design", "Pixel Art", "Hack Club Harvest"],
@@ -41,6 +125,8 @@ const projectData: {
     src: "/crates.png",
     title: "Rust Libraries — Algorithms, Statistics & README Generator",
     link: "https://crates.io/users/Dumbo-programmer",
+    repo: "https://github.com/Dumbo-programmer?tab=repositories&q=&type=&language=rust",
+    repoLabel: "Rust repos on GitHub",
     description: "A collection of open-source Rust libraries for algorithms, data structures, statistics, and terminal-based README generation, published for the Rust ecosystem on Crates.io.",
     purpose: "Build practical, reusable Rust tooling that makes algorithms, statistical analysis, and project documentation easier to use.",
     impact: "Around 15,000 downloads across the published crates, helping Rust developers reuse focused libraries instead of rebuilding common functionality.",
@@ -71,20 +157,10 @@ const projectData: {
   },
   {
     typeA: "image",
-    src: "/calcora.png",
-    title: "Calcora",
-    link: "#",
-    description: "Open-source educational platform providing step-by-step explanations for symbolic differentiation, integration, and linear algebra, built on SymPy.",
-    purpose: "Help students understand why solutions work, not just what the answer is, through transparent, textbook-aligned algorithms.",
-    impact: "v0.3.0 production-ready release with modernized demo UI, teacher mode, KaTeX preview, and accessibility improvements. Suitable for Calculus I/II and linear algebra coursework.",
-    users: "Students and educators seeking transparent, self-hosted math step-by-step explanations.",
-    tags: ["Python", "HTML", "CSS", "JS"],
-  },
-  {
-    typeA: "image",
     src: "/noiros.png",
     title: "Noir OS",
     link: "https://dumbo-programmer.github.io/NoirOS/",
+    repo: "https://github.com/Dumbo-programmer/NoirOS",
     description: "Lightweight hobby operating system for x86 (32-bit), focused on a fast text-mode desktop, shell tools, and small built-in apps and games.",
     purpose: "Explore OS development by building a bootable system with a usable desktop, shell, and utilities from scratch.",
     impact: "Boot splash loader, multi-panel file browser, persistent command panel, text editor, calculator, and built-in games (snake, pong, dodge, catch).",
@@ -96,6 +172,7 @@ const projectData: {
     src: "/aleph.png",
     title: "Aleph Flight Controller",
     link: "https://dumbo-programmer.github.io/Project-Aleph/#docs",
+    repo: "https://github.com/Dumbo-programmer/Project-Aleph",
     description: "Integrated avionics stack with Teensy 4.1 flight firmware, a ground dashboard for live telemetry and command uplink, and a desktop simulator.",
     purpose: "Enable fast bench iteration while improving safety guardrails in deployment logic for rocket/flight systems.",
     impact: "Deterministic state machine, deployment guards, live telemetry plotting, CSV logging/replay, and simulator-based testing.",
@@ -107,6 +184,7 @@ const projectData: {
     src: "/ik.png",
     title: "IK Solver Library",
     link: "https://dumbo-programmer.github.io/IKSolver/",
+    repo: "https://github.com/Dumbo-programmer/IKSolver",
     description: "C++17 inverse kinematics library for 2D and 3D chains with multiple solvers, constraints, tests, and SDL2 demos.",
     purpose: "Provide a lightweight, educational inverse kinematics toolkit with CCD, FABRIK, and Jacobian solvers.",
     impact: "Hardened input validation with explicit result codes, improved 3D forward kinematics, and expanded test coverage.",
@@ -116,9 +194,9 @@ const projectData: {
   {
     typeA: "image",
     src: "/math-school.png",
-    title: "Prothom Alo Math School",
+    title: "Prothom Alo Gonit Ishkul",
     link: "https://gonit-solving.netlify.app/",
-    description: "Bilingual (Bangla/English) problem-solving platform for Bangladeshi school and olympiad students with an auto-gradable problem bank.",
+    description: "Bilingual (Bangla/English) problem-solving platform for Bangladeshi school and olympiad students with an auto-gradable problem bank, built and maintained as Head of IT.",
     purpose: "Give students a digital home to explore, solve, and review math problems with instant grading and worked solutions.",
     impact: "100+ auto-gradable problems, timed practice tests, instant grading, leaderboard, contests, and offline support.",
     users: "Bangladeshi school and olympiad students preparing for math competitions.",
@@ -129,6 +207,7 @@ const projectData: {
     src: "/one.png",
     title: "PlayNux Operating System",
     link: "https://github.com/orgs/PlayNux/repositories",
+    repo: "https://github.com/Dumbo-programmer/prototype-playnux-distro",
     description: "Built a Linux distribution from the ground up to power an indie game console concept — making desktop Linux accessible and game-ready.",
     purpose: "Prove that a small team can build a purpose-built OS for gaming without relying on existing heavy distributions.",
     impact: "Complete, bootable distro with custom package selection and performance tuning. Later discontinued as the console project pivoted.",
@@ -206,6 +285,8 @@ const projectData: {
     src: "/b6.png",
     title: "Battle Games Gambling Platform",
     link: "#",
+    repo: "https://github.com/Dumbo-programmer?tab=repositories",
+    repoLabel: "More projects on GitHub",
     description: "A web game-based betting platform built for a Nigerian client, featuring competitive mini-games with real-money stakes.",
     purpose: "Develop a skill-based gaming platform where users compete rather than rely on chance — built on commission for an external client.",
     impact: "Company acquired for ~$10k USD, including the game logic and platform code. 5,000+ registered users at time of acquisition.",
@@ -217,6 +298,7 @@ const projectData: {
     src: "/rhyme.png",
     title: "Basketball Coach Resume",
     link: "https://dumbo-programmer.github.io/rhymeehasan/",
+    repo: "https://github.com/Dumbo-programmer/rhymeehasan",
     description: "A professional portfolio site for basketball coach Rhyme to showcase his credentials, training philosophy, and client results.",
     purpose: "Help a coach transition from word-of-mouth to digital presence — making his expertise discoverable by teams and athletes online.",
     impact: "Coach secured 3 new client teams within the first month of launch.",
@@ -226,7 +308,9 @@ const projectData: {
   {
     typeA: "video",
     src: "/ren.mp4",
-    link: "#",
+    link: "https://github.com/Dumbo-programmer/RenbokoEngine",
+    linkLabel: "View engine on GitHub",
+    repo: "https://github.com/Dumbo-programmer/RenbokoEngine",
     title: "Game Designs",
     description: "A collection of Unity games exploring custom rendering, AI behavior trees, and procedural generation across multiple genres.",
     purpose: "Experiment with game mechanics and engine architecture to discover what makes gameplay feel responsive and alive.",
@@ -248,7 +332,9 @@ const projectData: {
   {
     typeA: "image",
     src: "/hardware.png",
-    link: "#",
+    link: "https://github.com/Dumbo-programmer/Flight-Controller",
+    linkLabel: "View on GitHub",
+    repo: "https://github.com/Dumbo-programmer/Flight-Controller",
     title: "Flight Controller",
     description: "A custom drone flight controller built from scratch, inspired by Ardupilot — exploring embedded systems and real-time control loops.",
     purpose: "Understand drone flight dynamics at the hardware level — not just as a user of existing controllers, but as someone who could build one.",
@@ -299,6 +385,8 @@ const Projects = ({ showAllByDefault = false }: ProjectsProps) => {
                     title={project.title}
                     link={project.link}
                     linkLabel={project.linkLabel}
+                    repo={project.repo}
+                    repoLabel={project.repoLabel}
                     secondaryLink={project.secondaryLink}
                     secondaryLinkLabel={project.secondaryLinkLabel}
                     description={project.description}

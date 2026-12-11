@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { impact } from "@/constants/profile";
 
 export const metadata: Metadata = {
   title: "Open Problem Solving Library — Free STEM Education & Olympiad Resources for Bangladesh",
-  description: "Bangladesh's free open-access STEM library: mathematics, physics, competitive programming, and astronomy resources for students (Grades 3–12), Olympiad participants, teachers, and researchers. Download free handouts, problem sets, research papers, and educational articles in Bangla and English. Open educational resources for BdPhO, BdMO, IPhO, IMO, IOI, and international Olympiad preparation.",
+  description: `Bangladesh's free open-access STEM library founded by Tawhid Bin Omar with ${impact.librarySupervisor}. ${impact.libraryProblems}+ advanced mathematics and physics problems used by ${impact.libraryStudents.toLocaleString()}+ users across Bangladesh, plus mathematics, physics, competitive programming, and astronomy resources for students (Grades 3–12), Olympiad participants, teachers, and researchers. Download free handouts, problem sets, research papers, and educational articles in Bangla and English. Open educational resources for BdPhO, BdMO, IPhO, IMO, IOI, and international Olympiad preparation.`,
   keywords: [
     "Bangladesh Mathematics", "Bangladesh STEM", "Open Educational Resources",
     "Problem Solving", "Olympiad Mathematics", "Olympiad Physics", "Olympiad Programming",
@@ -18,6 +19,8 @@ export const metadata: Metadata = {
     "Bangla Physics", "Bangla STEM", "Mathematical Thinking",
     "Scientific Thinking", "Research for High School Students",
     "Tawhid Bin Omar", "Dumbo-programmer",
+    "Dr. MAH Khan", "BUET mathematics", "Open Problem Solving Library founder",
+    "500 users", "advanced math problems", "advanced physics problems",
     "BdPhO", "Bangladesh Physics Olympiad", "Bangladesh Math Olympiad", "BdMO",
     "Physics Olympiad", "Math Olympiad", "Olympiad training",
     "Competitive programming Bangladesh", "STEM resources Bangladesh",

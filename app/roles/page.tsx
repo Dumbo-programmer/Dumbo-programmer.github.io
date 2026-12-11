@@ -4,18 +4,24 @@ import SectionPage from "@/components/main/SectionPage";
 import { createSectionMetadata } from "@/utils/sectionMetadata";
 
 export const metadata: Metadata = createSectionMetadata({
-  title: "Roles & Leadership — Physics Education, STEM & Game Development",
+  title: "Roles & Leadership — STEM Education, Ongko, Robotics & Writing",
   description:
-    "Leadership and teaching roles of Tawhid Bin Omar: President of the Josephite Math Club, Physics Olympiad Trainer at TEMS Academy, Lead Game Developer at Pyxl Chronicles, developer at Praxis, and more.",
+    "Leadership and teaching roles of Tawhid Bin Omar: President of the Josephite Math Club (6 national events, 15,000+ attendees, 500+ students trained), Founder of the Open Problem Solving Library with Dr. MAH Khan (BUET), Core Member at Ongko, Co-Founder of Team Nokkhotropoth × Hack Club, Physics Olympiad Core Trainer at TEMS Academy, Head of IT at Prothom Alo Gonit Ishkul, Technical Writer at Dev.to, and more.",
   path: "/roles",
   keywords: [
     "Tawhid Bin Omar roles",
     "Josephite Math Club President",
+    "Open Problem Solving Library founder",
+    "Dr. MAH Khan BUET",
+    "Ongko core member",
+    "Team Nokkhotropoth Hack Club",
+    "MIT licensed assistive robotics",
     "Physics Olympiad Trainer",
-    "TEMS Academy",
+    "TEMS Academy paid trainer",
+    "Prothom Alo Gonit Ishkul Head of IT",
+    "Dev.to technical writer",
     "Pyxl Chronicles",
     "Praxis Phasor",
-    "Team Nokkhotropoth",
     "STEM education leadership",
     "student leadership Bangladesh",
   ],

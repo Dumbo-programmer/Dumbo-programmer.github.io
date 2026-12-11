@@ -91,14 +91,29 @@ export const Chip = ({
   children,
   accent = false,
   className = "",
+  href,
 }: {
   children: React.ReactNode;
   accent?: boolean;
   className?: string;
-}) => (
-  <span className={`chip ${accent ? "chip-accent" : ""} ${className}`}>
-    {children}
-  </span>
-);
+  href?: string;
+}) => {
+  const classes = `chip ${accent ? "chip-accent" : ""} ${className}`;
+
+  if (href) {
+    return (
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`${classes} transition-colors hover:border-purple-400/60 hover:text-white`}
+      >
+        {children}
+      </a>
+    );
+  }
+
+  return <span className={classes}>{children}</span>;
+};
 
 export default ContentCard;

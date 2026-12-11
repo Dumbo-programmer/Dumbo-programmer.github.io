@@ -5,11 +5,35 @@ import TabbedPortfolio from "@/components/main/TabbedPortfolio";
 
 import type { Metadata } from "next";
 import { allPhotos } from "@/constants/gallery";
+import { impact, profile } from "@/constants/profile";
+
+const homeDescription = `Problem solver, programmer, and STEM educator from Dhaka, Bangladesh. ${impact.projectsBuilt}+ projects over ${impact.yearsBuilding} years, STEM tools used by ${impact.toolUsers.toLocaleString()}+ people, a math engine used by ${impact.mathEngineStudents.toLocaleString()}+ university students, and the Open Problem Solving Library serving ${impact.libraryStudents.toLocaleString()}+ users. ${impact.grepperDevelopers.toLocaleString()}+ developers helped via Grepper and ${impact.devtoArticles}+ technical articles reaching ${impact.devtoReaders.toLocaleString()}+ readers on Dev.to.`;
 
 export const metadata: Metadata = {
   title: "Tawhid Bin Omar — Problem Solver, Programmer & STEM Educator",
-  description:
-    "Physics Olympiad champion, published researcher, and STEM educator building free problem-solving resources for 700+ students in Bangladesh.",
+  description: homeDescription,
+  keywords: [
+    "Tawhid Bin Omar",
+    "Dumbo-programmer",
+    "Bangladesh problem solver",
+    "programmer portfolio",
+    "STEM educator Bangladesh",
+    "Open Problem Solving Library",
+    "Josephite Math Club President",
+    "Ongko core member",
+    "Team Nokkhotropoth Hack Club",
+    "Grepper 54k developers",
+    "Dev.to technical writer",
+    "Rust libraries",
+    "math engine for universities",
+    "STEM tools 15k users",
+    "Physics Olympiad champion",
+    "BdPhO national champion",
+    "Olympiad training Bangladesh",
+    "open educational resources",
+    "technical writing portfolio",
+    "game development portfolio",
+  ],
   authors: [{ name: "Tawhid Bin Omar", url: "https://tawhid.is-a.dev" }],
   metadataBase: new URL("https://tawhid.is-a.dev"),
   alternates: {
@@ -28,8 +52,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Tawhid Bin Omar — Problem Solver, Programmer & STEM Educator",
-    description:
-      "Physics Olympiad champion, published researcher, and STEM educator building free learning resources in Bangladesh.",
+    description: homeDescription,
     url: "https://tawhid.is-a.dev",
     siteName: "Tawhid Bin Omar — Open Problem Solving Library",
     images: [
@@ -47,8 +70,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Tawhid Bin Omar — Problem Solver, Programmer & STEM Educator",
-    description:
-      "Physics Olympiad champion, published researcher, and STEM educator building free learning resources in Bangladesh.",
+    description: homeDescription,
     images: ["https://tawhid.is-a.dev/og-image.png"],
     creator: "@tawhid_omar",
   },
@@ -77,7 +99,7 @@ export default function Home() {
       {
         "@type": "ImageObject",
         "name": "Tawhid Bin Omar — profile photo",
-        "description": "Profile photo of Tawhid Bin Omar, Bangladeshi physicist, competitive programmer, and STEM educator.",
+        "description": "Profile photo of Tawhid Bin Omar, Bangladeshi problem solver, programmer, and STEM educator.",
         "url": "https://tawhid.is-a.dev/tawhid.png",
         "contentUrl": "https://tawhid.is-a.dev/tawhid.png",
         "creditText": "Tawhid Bin Omar",
@@ -117,18 +139,67 @@ export default function Home() {
       "https://www.youtube.com/@tawhidbinomar",
     ],
     "jobTitle": [
-      "Aspiring Physicist & Number Theory Enthusiast",
-      "Competitive Programmer & Problem Solver",
-      "STEM Educator & Problem Solving Curriculum Developer",
-      "President of St. Joseph Higher Secondary School Math Club (2026-2027)",
-      "Vice President & Head of Academics, Josephite Math Club (2024-2025)",
-      "Full Stack Developer",
+      profile.role,
+      "Founder, Open Problem Solving Library (with Dr. MAH Khan, Head of Mathematics, BUET)",
+      "President, Josephite Math Club (2026)",
+      "Vice President & Head of Academics, Josephite Math Club (2024)",
+      "Core Member, Ongko",
+      "Co-Founder & Head of Mechanical Design, Team Nokkhotropoth × Hack Club",
+      "Technical Writer, Dev.to (5+ years)",
+      "Physics Olympiad Core Trainer, TEMS Academy of Olympiad Math & Science (paid)",
+      "Head of IT, Prothom Alo Gonit Ishkul",
+      "Full Stack Developer & Game Developer",
       "Developer, Praxis, Phasor",
-      "Physics Olympiad Trainer, TEMS Academy of Olympiad Math & Science",
-      "Physics Olympiad Champion — BdPhO National Champion, PHIGA #1 Worldwide",
     ],
     "description":
-      "Tawhid Bin Omar is a Bangladesh-based aspiring physicist, number theory enthusiast, competitive programmer, and STEM educator. Physics Olympiad champion (BdPhO National Champion, PHIGA 1st place worldwide out of 1,211), creator of the Open Problem Solving Library — a free open-access STEM education platform. He is President (2026-2027) of the Josephite Math Club, where he organized the 8th Josephite Math Mania — one of the biggest national math events in the country, with over 5000 participants and 22 events — and previously served as Vice President & Head of Academics (2024-2025) while helping host over 6 national math events. He completed Code in Place, did the Conrad Challenge, Blue Ocean Challenge, NASA Space Apps Challenge, and Green Challenge, was a finalist at the BDOC chemistry olympiad, won a silver medal at KAIPHO hosted by Kazan National Research Technical University, received the Silver Award in the Queen's Commonwealth Writing Competition 2026 out of 53,840 people, and got recognition from the Poetry Society for writing poems. Beyond education, he is a full stack developer, game developer (Pyxl Chronicles), robotics-for-good engineer (Team Nokkhotropoth), and a lifelong learner of quantum physics, number theory, and algorithms.",
+      `Tawhid Bin Omar is a Bangladeshi problem solver, programmer, and STEM educator. Over ${impact.yearsBuilding} years he has built ${impact.projectsBuilt}+ projects, including STEM tools used by ${impact.toolUsers.toLocaleString()}+ people and a math engine used by ${impact.mathEngineStudents.toLocaleString()}+ students across universities. He founded the Open Problem Solving Library with ${impact.librarySupervisor}, authoring ${impact.libraryProblems}+ advanced Math and Physics problems used by ${impact.libraryStudents.toLocaleString()}+ users across Bangladesh. As President of the Josephite Math Club (2026) and Vice President (2024), he directed ${impact.mathClubEvents} national events with ${impact.mathClubAttendees.toLocaleString()}+ attendees, trained ${impact.studentsTrained}+ students in ${impact.workshops}+ workshops (${impact.nationalMedals}+ national medalists), raised $${impact.sponsorUsd.toLocaleString()}+ in sponsors, authored ${impact.problemsAuthored.toLocaleString()}+ problems and ${impact.articlesHandouts}+ articles/handouts, and built a ${impact.mathClubReaders.toLocaleString()}+ reader community. He is a core member of Ongko, co-founded the MIT-licensed assistive-robotics startup Team Nokkhotropoth × Hack Club (${impact.roboticsMembers} members, ${impact.roboticsDevices}+ devices, ${impact.roboticsClinics}+ clinics, $${impact.roboticsRaisedUsd.toLocaleString()}+ raised, ${impact.roboticsStudents}+ students trained), has helped ${impact.grepperDevelopers.toLocaleString()}+ developers fix ${impact.grepperBugs.toLocaleString()}+ bugs via Grepper, and has published ${impact.devtoArticles}+ technical articles reaching ${impact.devtoReaders.toLocaleString()}+ readers on Dev.to (${impact.devtoFollowers.toLocaleString()}+ followers, ${impact.devtoViews.toLocaleString()} views, ${impact.devtoPostReactions.toLocaleString()} reactions, ${impact.devtoComments} comments, ${impact.devtoPosts} posts). He is a Physics Olympiad champion (BdPhO National Champion, PHIGA 1st place worldwide out of 1,211), a Physics Olympiad Core Trainer at TEMS Academy, and a national finalist at the Bangladesh Chemistry Olympiad and Stockholm Junior Water Prize.`,
+    "hasOccupation": [
+      {
+        "@type": "Occupation",
+        "name": "Problem Solver, Programmer & STEM Educator",
+        "occupationalCategory": "Software Development, STEM Education"
+      },
+      {
+        "@type": "Occupation",
+        "name": "Founder, Open Problem Solving Library",
+        "occupationalCategory": "Education, Open Educational Resources"
+      },
+      {
+        "@type": "Occupation",
+        "name": "President, Josephite Math Club",
+        "occupationalCategory": "STEM Leadership, Mathematics Education"
+      },
+      {
+        "@type": "Occupation",
+        "name": "Technical Writer, Dev.to",
+        "occupationalCategory": "Technical Writing, Developer Education"
+      },
+      {
+        "@type": "Occupation",
+        "name": "Physics Olympiad Core Trainer, TEMS Academy",
+        "occupationalCategory": "Teaching, Physics Education"
+      }
+    ],
+    "interactionStatistic": [
+      {
+        "@type": "InteractionCounter",
+        "interactionType": "https://schema.org/WriteAction",
+        "name": "Technical articles published on Dev.to",
+        "userInteractionCount": impact.devtoArticles
+      },
+      {
+        "@type": "InteractionCounter",
+        "interactionType": "https://schema.org/ReadAction",
+        "name": "Dev.to article readers",
+        "userInteractionCount": impact.devtoReaders
+      },
+      {
+        "@type": "InteractionCounter",
+        "interactionType": "https://schema.org/HelpAction",
+        "name": "Developers helped via Grepper",
+        "userInteractionCount": impact.grepperDevelopers
+      }
+    ],
     "nationality": {
       "@type": "Country",
       "name": "Bangladesh"
@@ -162,9 +233,43 @@ export default function Home() {
     "affiliation": [
       {
         "@type": "Organization",
-        "name": "St. Joseph Higher Secondary School Math Club",
-        "url": "https://tawhid.is-a.dev/#notes",
-        "description": "President (2026-2027) and Vice President & Head of Academics (2024-2025). Organized the 8th Josephite Math Mania, one of the biggest national math events in the country with over 5000 participants and 22 events, and helped host over 6 national math events."
+        "name": "Josephite Math Club",
+        "url": "https://tawhid.is-a.dev/roles",
+        "description": `President (2026) and Vice President & Head of Academics (2024). One of the biggest math clubs in Bangladesh. Directed ${impact.mathClubEvents} national events with ${impact.mathClubAttendees.toLocaleString()}+ people, including the 8th Josephite Math Mania (5,000+ participants, 22 events); trained ${impact.studentsTrained}+ students in ${impact.workshops}+ workshops (${impact.nationalMedals}+ national medalists); raised $${impact.sponsorUsd.toLocaleString()}+ in sponsors; authored ${impact.problemsAuthored.toLocaleString()}+ problems and ${impact.articlesHandouts}+ articles/handouts; built a ${impact.mathClubReaders.toLocaleString()}+ reader community.`
+      },
+      {
+        "@type": "Organization",
+        "name": "Open Problem Solving Library",
+        "url": "https://tawhid.is-a.dev/notes",
+        "description": `Founder, with ${impact.librarySupervisor}. Free open-access STEM library with ${impact.libraryProblems}+ advanced Math and Physics problems used by ${impact.libraryStudents.toLocaleString()}+ users across Bangladesh.`
+      },
+      {
+        "@type": "Organization",
+        "name": "Ongko",
+        "description": `Core Member of one of the biggest STEM nonprofits in Bangladesh. Authored ${impact.ongkoProblems}+ advanced Math and Physics problems used by ${impact.ongkoStudents.toLocaleString()}+ students in national events.`
+      },
+      {
+        "@type": "Organization",
+        "name": "Team Nokkhotropoth × Hack Club",
+        "description": `Co-Founder & Head of Mechanical Design of a ${impact.roboticsMembers}-member MIT-licensed assistive-robotics startup. Engineered ${impact.roboticsDevices}+ devices, shipped to ${impact.roboticsClinics}+ clinics, raised $${impact.roboticsRaisedUsd.toLocaleString()}+, trained ${impact.roboticsStudents}+ students, and co-hosted an international event.`
+      },
+      {
+        "@type": "Organization",
+        "name": "Dev.to",
+        "url": "https://dev.to/dumboprogrammer",
+        "description": `Technical Writer for ${impact.devtoYears}+ years. ${impact.devtoArticles}+ technical articles reaching ${impact.devtoReaders.toLocaleString()}+ readers; ${impact.devtoFollowers.toLocaleString()}+ followers; ${impact.devtoViews.toLocaleString()} post views; ${impact.devtoPostReactions.toLocaleString()} reactions; ${impact.devtoComments} comments across ${impact.devtoPosts} posts.`
+      },
+      {
+        "@type": "Organization",
+        "name": "Grepper",
+        "url": "https://www.grepper.com/",
+        "description": `Enabled ${impact.grepperDevelopers.toLocaleString()}+ developers to fix ${impact.grepperBugs.toLocaleString()}+ programming bugs through code answers.`
+      },
+      {
+        "@type": "Organization",
+        "name": "TEMS Academy of Olympiad Math & Science",
+        "url": "https://github.com/Dumbo-programmer/TEMS-Academy-Website",
+        "description": "Physics Olympiad Core Trainer on a paid engagement (6 hr/week, 8 weeks/year, continuing). Trained 500+ students in 9+ workshops, with 300+ earning national medals."
       },
       {
         "@type": "Organization",
@@ -199,19 +304,25 @@ export default function Home() {
       "Data Structures",
       "Artificial Intelligence",
       "Machine Learning",
+      "Rust",
+      "Linux",
+      "Full Stack Web Development",
+      "Game Development",
+      "Custom Game Engines",
+      "Assistive Robotics",
+      "Mechanical Design",
+      "Technical Writing",
+      "Developer Education",
+      "Open Educational Resources",
       "STEM Education Bangladesh",
       "Problem Solving Pedagogy",
       "Mathematics Olympiad Training",
       "Physics Olympiad Training",
       "Competitive Programming Education",
-      "Open Educational Resources",
       "Bangladesh Education Reform",
       "Teacher Training and Curriculum Development",
-      "Game Development",
-      "Custom Game Engines",
       "Robotics for Good",
       "Assistive Technology",
-      "Full Stack Web Development",
     ],
     "award": [
       {
@@ -260,28 +371,41 @@ export default function Home() {
       },
       {
         "@type": "Award",
-        "name": "NASA Space Apps Challenge — Exoplanet AI Model"
+        "name": "Hack Club Harvest — 68th Place",
+        "description": "DeadBoot, a short puzzle platformer built for Hack Club Harvest, was rated 68th in the global event.",
+        "url": "https://indie.fabless-bridge.ai/deadboot/",
+        "image": "https://tawhid.is-a.dev/deadboot-harvest.webp"
       },
       {
         "@type": "Award",
-        "name": "NASA Space Apps Challenge 2026 — Global Finalists",
-        "description": "Global finalists in the NASA Space Apps Challenge 2026. Responsible for the physics, abstract, model selection, and UI.",
+        "name": "NASA Space Apps Challenge 2025 — Exoplanet Detection AI Model",
+        "description": "Exoplanet detection AI model. Built the physics, abstract, model selection, and UI."
+      },
+      {
+        "@type": "Award",
+        "name": "AstraFlame — NASA Space Apps Challenge 2026 Global Finalists",
+        "description": "Global Finalists in NASA Space Apps 2026 for Team Agnishikha's AstraFlame project in the Flame in Freefall challenge. Created the entire idea, abstract, and UI.",
         "image": "https://tawhid.is-a.dev/nsac.png"
       },
       {
         "@type": "Award",
         "name": "8th Josephite Math Mania \u2014 Organizer",
-        "description": "Organized as President of the Josephite Math Club (2026-2027). One of the biggest national math events in the country, with over 5000 participants and 22 events."
+        "description": "Organized as President of the Josephite Math Club (2026). One of the biggest national math events in the country, with over 5000 participants and 22 events."
       },
       {
         "@type": "Award",
-        "name": "Josephite Math Club \u2014 Vice President & Head of Academics (2024-2025)",
+        "name": "Josephite Math Club \u2014 Vice President & Head of Academics (2024)",
         "description": "Served as Vice President & Head of Academics of the Josephite Math Club and helped host over 6 national math events."
       },
       {
         "@type": "Award",
-        "name": "BDOC \u2014 Finalist",
-        "description": "Finalist at the BDOC chemistry olympiad."
+        "name": "Bangladesh Chemistry Olympiad (BDOC) — National Finalist",
+        "description": "National finalist in the Bangladesh Chemistry Olympiad (BDOC)."
+      },
+      {
+        "@type": "Award",
+        "name": "Stockholm Junior Water Prize — National Finalist",
+        "description": "National finalist in the Stockholm Junior Water Prize."
       },
       {
         "@type": "Award",
@@ -327,17 +451,24 @@ export default function Home() {
       },
       {
         "@type": "Organization",
-        "name": "Team Nokkhotropoth",
-        "url": "#",
-        "description": "Mechanical Engineering Department Lead & Robotics-for-Good co-founder: Co-founded and co-led a 4-member R&D team (robotics-for-good) tackling accessibility, healthcare, and disaster response in underdeveloped regions. Designed and deployed 10+ autonomous assistive systems, including robotic canes, HUD captioning glasses, spatial-audio hearing aids, and communication wearables. Led system integration, testing, documentation, and alignment with UN Sustainable Development Goals.",
-        "keywords": "robotics-for-good, assistive systems, autonomous systems, UAV, mechatronics, embedded systems, UN SDG, accessibility, healthcare robotics, disaster response"
+        "name": "Open Problem Solving Library",
+        "url": "https://tawhid.is-a.dev/notes",
+        "description": `Founder, with ${impact.librarySupervisor}. Authored ${impact.libraryProblems}+ advanced Math and Physics problems used by ${impact.libraryStudents.toLocaleString()}+ users across Bangladesh; created STEM handouts supervised by Dr. MAH Khan, BUET.`,
+        "keywords": "open educational resources, mathematics, physics, Olympiad, problem solving, STEM education, Bangladesh"
+      },
+      {
+        "@type": "Organization",
+        "name": "Team Nokkhotropoth × Hack Club",
+        "url": "https://github.com/Dumbo-programmer?tab=repositories&q=robot",
+        "description": `Co-Founder & Head of Mechanical Design of a ${impact.roboticsMembers}-member MIT-licensed assistive-robotics startup. Engineered ${impact.roboticsDevices}+ devices, shipped to ${impact.roboticsClinics}+ clinics, raised $${impact.roboticsRaisedUsd.toLocaleString()}+, trained ${impact.roboticsStudents}+ students, and co-hosted an international event.`,
+        "keywords": "robotics-for-good, assistive systems, MIT license, Hack Club, mechanical design, healthcare robotics, accessibility"
       },
       {
         "@type": "Organization",
         "name": "Ongko",
         "url": "#",
-        "description": "Academic team member supporting mathematics and physics Olympiad preparation and academic excellence programs across multiple cohorts.",
-        "keywords": "education, math olympiad, physics olympiad, academic excellence"
+        "description": `Core Member of one of the biggest STEM nonprofits in Bangladesh. Authored ${impact.ongkoProblems}+ advanced Math and Physics problems used by ${impact.ongkoStudents.toLocaleString()}+ students in national events.`,
+        "keywords": "STEM nonprofit, math olympiad, physics olympiad, 16,000 students, Bangladesh"
       },
       {
         "@type": "Organization",
@@ -349,23 +480,23 @@ export default function Home() {
       {
         "@type": "Organization",
         "name": "TEMS Academy of Olympiad Math & Science",
-        "url": "#",
-        "description": "Physics Olympiad Trainer: Training students in physics Olympiad problem solving and conceptual foundations across mechanics, electromagnetism, thermodynamics, and modern physics.",
+        "url": "https://github.com/Dumbo-programmer/TEMS-Academy-Website",
+        "description": "Physics Olympiad Core Trainer on a paid engagement (6 hr/week, 8 weeks/year, continuing). Trained 500+ students in 9+ workshops, with 300+ earning national medals.",
         "keywords": "physics olympiad, teaching, problem solving, STEM education, mechanics, electromagnetism, thermodynamics, modern physics"
       },
       {
         "@type": "Organization",
         "name": "Dev.to",
         "url": "https://dev.to/dumboprogrammer",
-        "description": "Technical blogger with over 50 blogs, 1300+ followers, and 78k+ post views on Dev.to community platform.",
-        "keywords": "technical writing, blogging, dev.to, developer community"
+        "description": `Technical Writer for ${impact.devtoYears}+ years. Published ${impact.devtoArticles}+ technical articles reaching ${impact.devtoReaders.toLocaleString()}+ readers; ${impact.devtoFollowers.toLocaleString()}+ followers; ${impact.devtoViews.toLocaleString()} post views; ${impact.devtoPostReactions.toLocaleString()} reactions; ${impact.devtoComments} comments across ${impact.devtoPosts} posts.`,
+        "keywords": "technical writing, developer education, JavaScript, Python, debugging, Dev.to"
       },
       {
         "@type": "Organization",
         "name": "Grepper",
-        "url": "#",
-        "description": "Helped 54,117 developers find answers to 85,850 programming problems through code contributions.",
-        "keywords": "code answers, developer help, programming solutions"
+        "url": "https://www.grepper.com/",
+        "description": `Enabled ${impact.grepperDevelopers.toLocaleString()}+ developers to fix ${impact.grepperBugs.toLocaleString()}+ programming bugs through contributed code answers.`,
+        "keywords": "code answers, developer help, programming solutions, debugging"
       },
       {
         "@type": "Organization",
@@ -403,7 +534,7 @@ export default function Home() {
     "name": "Open Problem Solving Library — Tawhid Bin Omar",
     "url": "https://tawhid.is-a.dev",
     "logo": "https://tawhid.is-a.dev/tawhid.png",
-    "description": "Free open-access STEM education platform for Bangladesh, founded by Tawhid Bin Omar. Provides educational resources in mathematics, physics, competitive programming, and astronomy for students, teachers, and Olympiad participants.",
+    "description": `Free open-access STEM education platform for Bangladesh, founded by Tawhid Bin Omar with ${impact.librarySupervisor}. Provides ${impact.libraryProblems}+ advanced Math and Physics problems, handouts, and research used by ${impact.libraryStudents.toLocaleString()}+ users across Bangladesh, plus resources in mathematics, physics, competitive programming, and astronomy for students, teachers, and Olympiad participants.`,
     "foundingDate": "2026",
     "founder": {
       "@type": "Person",
@@ -424,7 +555,7 @@ export default function Home() {
     "name": "Tawhid Bin Omar — Portfolio",
     "headline": "Tawhid Bin Omar — Problem Solver, Programmer & STEM Educator",
     "description":
-      "The official online profile of Tawhid Bin Omar — aspiring physicist, number theory enthusiast, competitive programmer, and STEM educator from Dhaka, Bangladesh. Creator of the Open Problem Solving Library, BdPhO National Champion, PHIGA 1st place worldwide.",
+      `The official online profile of Tawhid Bin Omar — problem solver, programmer, and STEM educator from Dhaka, Bangladesh. Founder of the Open Problem Solving Library with ${impact.librarySupervisor}; ${impact.projectsBuilt}+ projects, ${impact.toolUsers.toLocaleString()}+ STEM tool users, ${impact.grepperDevelopers.toLocaleString()}+ developers helped via Grepper, and ${impact.devtoReaders.toLocaleString()}+ Dev.to readers. BdPhO National Champion and PHIGA 1st place worldwide.`,
     "url": "https://tawhid.is-a.dev",
     "inLanguage": "en",
     "isPartOf": { "@id": "https://tawhid.is-a.dev/#website" },
@@ -529,7 +660,7 @@ export default function Home() {
         "position": 6,
         "name": "Team Nokkhotropoth Robotics",
         "description": "Robotics-for-good R&D team building 10+ autonomous assistive systems: robotic canes, HUD glasses, spatial-audio hearing aids, communication wearables aligned with UN SDGs.",
-        "url": "#",
+        "url": "https://github.com/Dumbo-programmer?tab=repositories&q=robot",
         "keywords": "robotics-for-good, assistive systems, autonomous systems, UAV, mechatronics, UN SDG, accessibility, healthcare",
         "creator": { "@type": "Person", "name": "Tawhid Bin Omar", "url": "https://tawhid.is-a.dev" }
       },
@@ -566,7 +697,7 @@ export default function Home() {
         "name": "Rust Libraries — Algorithms, Statistics & README Generator",
         "description": "Open-source Rust libraries for algorithms, data structures, statistics, and terminal-based README generation, published on Crates.io with around 15,000 cumulative downloads.",
         "url": "https://crates.io/users/Dumbo-programmer",
-        "codeRepository": "https://github.com/Dumbo-programmer",
+        "codeRepository": "https://github.com/Dumbo-programmer?tab=repositories&q=&type=&language=rust",
         "programmingLanguage": "Rust",
         "keywords": "Rust libraries, Rust algorithms, Rust statistics library, Rust README generator, Crates.io, data structures",
         "creator": { "@type": "Person", "name": "Tawhid Bin Omar", "url": "https://tawhid.is-a.dev" }
@@ -575,7 +706,7 @@ export default function Home() {
         "@type": "SoftwareApplication",
         "position": 11,
         "name": "Prothom Alo Gonit Ishkul Math Problem-Solving Platform",
-        "description": "Bilingual Bangla and English math problem-solving platform created for Prothom Alo Gonit Ishkul, featuring 100+ auto-gradable problems, practice-test building, timed tests, instant grading, saved reviews, leaderboards, contests, and offline support.",
+        "description": "Bilingual Bangla and English math problem-solving platform created for Prothom Alo Gonit Ishkul, where Tawhid Bin Omar serves as Head of IT. Features 100+ auto-gradable problems, practice-test building, timed tests, instant grading, saved reviews, leaderboards, contests, and offline support.",
         "url": "https://gonit-solving.netlify.app/",
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "Web",
@@ -587,9 +718,11 @@ export default function Home() {
         "@type": "VideoGame",
         "position": 12,
         "name": "DeadBoot",
-        "description": "A short puzzle platformer where every death matters. The player's body stays behind as a solid block that can be stood on, used to hold pressure plates, or placed over spikes. Dying rewrites the room's gravity, friction, dash charges, or layout and adds a note to the room's music. Includes a Custom Level Builder and Parkour mode.",
+        "description": "A short puzzle platformer where every death matters. The player's body stays behind as a solid block that can be stood on, used to hold pressure plates, or placed over spikes. Dying rewrites the room's gravity, friction, dash charges, or layout and adds a note to the room's music. Includes a Custom Level Builder and Parkour mode. Rated 68th in Hack Club Harvest.",
         "url": "https://indie.fabless-bridge.ai/deadboot/",
         "sameAs": ["https://tawhidzip.itch.io/deadboot"],
+        "award": "Hack Club Harvest — 68th place",
+        "image": "https://tawhid.is-a.dev/deadboot-harvest.webp",
         "applicationCategory": "Game",
         "gamePlatform": ["Web browser", "HTML5"],
         "operatingSystem": "Web",
@@ -613,6 +746,52 @@ export default function Home() {
         },
         "keywords": "DeadBoot, puzzle platformer, HTML5 game, indie game, death mechanic, Hack Club Harvest, Tawhid Bin Omar",
         "creator": { "@type": "Person", "name": "Tawhid Bin Omar", "url": "https://tawhid.is-a.dev" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "position": 13,
+        "name": "Calcora",
+        "description": `Open-source STEM tooling suite built around the Calcora symbolic math engine, with step-by-step differentiation, integration, and linear algebra, Python curricula, scientific calculators, unit converters, and classroom utilities. Used by ${impact.toolUsers.toLocaleString()}+ people; the math engine is used by ${impact.mathEngineStudents.toLocaleString()}+ university students.`,
+        "url": "https://github.com/Dumbo-programmer/Calcora",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web, Desktop",
+        "keywords": "Calcora, math engine, symbolic math, STEM tools, Python, Rust, education, university students",
+        "creator": { "@type": "Person", "name": "Tawhid Bin Omar", "url": "https://tawhid.is-a.dev" }
+      },
+      {
+        "@type": "CreativeWork",
+        "position": 14,
+        "name": "Dev.to Technical Writing",
+        "description": `${impact.devtoArticles}+ technical articles reaching ${impact.devtoReaders.toLocaleString()}+ readers on Dev.to. ${impact.devtoFollowers.toLocaleString()}+ followers; ${impact.devtoViews.toLocaleString()} post views; ${impact.devtoPostReactions.toLocaleString()} reactions; ${impact.devtoComments} comments across ${impact.devtoPosts} posts.`,
+        "url": "https://dev.to/dumboprogrammer",
+        "keywords": "technical writing, developer education, JavaScript, Python, debugging, Dev.to, Tawhid Bin Omar",
+        "creator": { "@type": "Person", "name": "Tawhid Bin Omar", "url": "https://tawhid.is-a.dev" }
+      },
+      {
+        "@type": "CreativeWork",
+        "position": 15,
+        "name": "Grepper Developer Answers",
+        "description": `Code answers and debugging explanations that enabled ${impact.grepperDevelopers.toLocaleString()}+ developers to fix ${impact.grepperBugs.toLocaleString()}+ programming bugs.`,
+        "url": "https://www.grepper.com/",
+        "keywords": "Grepper, developer answers, debugging, code solutions, 54,000 developers, 85,000 bugs",
+        "creator": { "@type": "Person", "name": "Tawhid Bin Omar", "url": "https://tawhid.is-a.dev" }
+      },
+      {
+        "@type": "CreativeWork",
+        "position": 16,
+        "name": "NASA Space Apps Challenge 2025 — Exoplanet Detection AI",
+        "description": "Exoplanet detection AI model built for NASA Space Apps 2025 using machine learning and physics-informed model selection to identify and characterize exoplanets from astronomical datasets. Built the physics, abstract, model selection, and UI.",
+        "keywords": "NASA Space Apps 2025, exoplanet detection, AI, machine learning, physics, astronomy",
+        "creator": { "@type": "Person", "name": "Tawhid Bin Omar", "url": "https://tawhid.is-a.dev" }
+      },
+      {
+        "@type": "CreativeWork",
+        "position": 17,
+        "name": "AstraFlame — NASA Space Apps Challenge 2026 Global Finalists",
+        "description": "Global Finalists in NASA Space Apps 2026 for Team Agnishikha's AstraFlame project in the Flame in Freefall challenge. AstraFlame unifies NASA microgravity combustion experiments from the ISS and Cygnus vehicles into one interface, estimating flame spread, extinction behavior, soot and smoke output, and smoke particle size from oxygen, pressure, airflow, and material inputs — with error bands, linked NASA evidence, and out-of-distribution warnings. Created the entire idea, abstract, and UI.",
+        "url": "https://github.com/Dumbo-programmer/NASA-Space-Apps-2026",
+        "keywords": "AstraFlame, Team Agnishikha, NASA Space Apps 2026, global finalists, microgravity combustion, fire safety, AI, physics",
+        "creator": { "@type": "Person", "name": "Tawhid Bin Omar", "url": "https://tawhid.is-a.dev" }
       }
     ]
   };
@@ -621,7 +800,7 @@ export default function Home() {
     "@context": "https://schema.org",
     "@type": "EducationalOccupationalProgram",
     "name": "Open Problem Solving Library — STEM Education Resources",
-    "description": "Free open-access STEM education platform providing educational resources in mathematics, physics, competitive programming, and astronomy for students, teachers, and Olympiad participants in Bangladesh.",
+    "description": "Free open-access STEM education platform providing advanced mathematics and physics problems, handouts, research, and Olympiad resources for students, teachers, and Olympiad participants in Bangladesh.",
     "educationalCredentialAwarded": "Certificate of Completion",
     "educationalProgramMode": "DistanceLearning",
     "offers": {
