@@ -256,7 +256,7 @@ export const timelineEntries: TimelineEntry[] = [
       "Trained 500+ students in 9+ workshops; 300+ earned national medals",
       "Raised $12,000+ in sponsors",
       "Authored 1,000+ original problems plus 32+ articles and handouts",
-      "Co-founded Team Nokkhotropoth × Hack Club assistive robotics",
+      "Co-founded Team Nokkhotropoth for assistive robotics",
     ],
     highlight: true,
   },

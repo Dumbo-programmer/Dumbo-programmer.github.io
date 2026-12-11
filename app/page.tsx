@@ -143,8 +143,8 @@ export default function Home() {
       "Founder, Open Problem Solving Library (with Dr. MAH Khan, Head of Mathematics, BUET)",
       "President, Josephite Math Club (2026)",
       "Vice President & Head of Academics, Josephite Math Club (2024)",
-      "Core Member, Ongko",
-      "Co-Founder & Head of Mechanical Design, Team Nokkhotropoth × Hack Club",
+      "Academic Team Member, Ongko",
+      "Co-Founder & Head of Mechanical Design, Team Nokkhotropoth",
       "Technical Writer, Dev.to (5+ years)",
       "Physics Olympiad Core Trainer, TEMS Academy of Olympiad Math & Science (paid)",
       "Head of IT, Prothom Alo Gonit Ishkul",
@@ -152,7 +152,7 @@ export default function Home() {
       "Developer, Praxis, Phasor",
     ],
     "description":
-      `Tawhid Bin Omar is a Bangladeshi problem solver, programmer, and STEM educator. Over ${impact.yearsBuilding} years he has built ${impact.projectsBuilt}+ projects, including STEM tools used by ${impact.toolUsers.toLocaleString()}+ people and a math engine used by ${impact.mathEngineStudents.toLocaleString()}+ students across universities. He founded the Open Problem Solving Library with ${impact.librarySupervisor}, authoring ${impact.libraryProblems}+ advanced Math and Physics problems used by ${impact.libraryStudents.toLocaleString()}+ users across Bangladesh. As President of the Josephite Math Club (2026) and Vice President (2024), he directed ${impact.mathClubEvents} national events with ${impact.mathClubAttendees.toLocaleString()}+ attendees, trained ${impact.studentsTrained}+ students in ${impact.workshops}+ workshops (${impact.nationalMedals}+ national medalists), raised $${impact.sponsorUsd.toLocaleString()}+ in sponsors, authored ${impact.problemsAuthored.toLocaleString()}+ problems and ${impact.articlesHandouts}+ articles/handouts, and built a ${impact.mathClubReaders.toLocaleString()}+ reader community. He is a core member of Ongko, co-founded the MIT-licensed assistive-robotics startup Team Nokkhotropoth × Hack Club (${impact.roboticsMembers} members, ${impact.roboticsDevices}+ devices, ${impact.roboticsClinics}+ clinics, $${impact.roboticsRaisedUsd.toLocaleString()}+ raised, ${impact.roboticsStudents}+ students trained), has helped ${impact.grepperDevelopers.toLocaleString()}+ developers fix ${impact.grepperBugs.toLocaleString()}+ bugs via Grepper, and has published ${impact.devtoArticles}+ technical articles reaching ${impact.devtoReaders.toLocaleString()}+ readers on Dev.to (${impact.devtoFollowers.toLocaleString()}+ followers, ${impact.devtoViews.toLocaleString()} views, ${impact.devtoPostReactions.toLocaleString()} reactions, ${impact.devtoComments} comments, ${impact.devtoPosts} posts). He is a Physics Olympiad champion (BdPhO National Champion, PHIGA 1st place worldwide out of 1,211), a Physics Olympiad Core Trainer at TEMS Academy, and a national finalist at the Bangladesh Chemistry Olympiad and Stockholm Junior Water Prize.`,
+      `Tawhid Bin Omar is a Bangladeshi problem solver, programmer, and STEM educator. Over ${impact.yearsBuilding} years he has built ${impact.projectsBuilt}+ projects, including STEM tools used by ${impact.toolUsers.toLocaleString()}+ people and a math engine used by ${impact.mathEngineStudents.toLocaleString()}+ students across universities. He founded the Open Problem Solving Library with ${impact.librarySupervisor}, authoring ${impact.libraryProblems}+ advanced Math and Physics problems used by ${impact.libraryStudents.toLocaleString()}+ users across Bangladesh. As President of the Josephite Math Club (2026) and Vice President (2024), he directed ${impact.mathClubEvents} national events with ${impact.mathClubAttendees.toLocaleString()}+ attendees, trained ${impact.studentsTrained}+ students in ${impact.workshops}+ workshops (${impact.nationalMedals}+ national medalists), raised $${impact.sponsorUsd.toLocaleString()}+ in sponsors, authored ${impact.problemsAuthored.toLocaleString()}+ problems and ${impact.articlesHandouts}+ articles/handouts, and built a ${impact.mathClubReaders.toLocaleString()}+ reader community. He is a core member of Ongko, co-founded the MIT-licensed assistive-robotics startup Team Nokkhotropoth (${impact.roboticsMembers} members, ${impact.roboticsDevices}+ devices, ${impact.roboticsClinics}+ clinics, $${impact.roboticsRaisedUsd.toLocaleString()}+ raised, ${impact.roboticsStudents}+ students trained), has helped ${impact.grepperDevelopers.toLocaleString()}+ developers fix ${impact.grepperBugs.toLocaleString()}+ bugs via Grepper, and has published ${impact.devtoArticles}+ technical articles reaching ${impact.devtoReaders.toLocaleString()}+ readers on Dev.to (${impact.devtoFollowers.toLocaleString()}+ followers, ${impact.devtoViews.toLocaleString()} views, ${impact.devtoPostReactions.toLocaleString()} reactions, ${impact.devtoComments} comments, ${impact.devtoPosts} posts). He is a Physics Olympiad champion (BdPhO National Champion, PHIGA 1st place worldwide out of 1,211), a Physics Olympiad Core Trainer at TEMS Academy, and a national finalist at the Bangladesh Chemistry Olympiad and Stockholm Junior Water Prize.`,
     "hasOccupation": [
       {
         "@type": "Occupation",
@@ -246,11 +246,11 @@ export default function Home() {
       {
         "@type": "Organization",
         "name": "Ongko",
-        "description": `Core Member of one of the biggest STEM nonprofits in Bangladesh. Authored ${impact.ongkoProblems}+ advanced Math and Physics problems used by ${impact.ongkoStudents.toLocaleString()}+ students in national events.`
+        "description": `Academic Team Member of one of the biggest STEM nonprofits in Bangladesh. Authored ${impact.ongkoProblems}+ advanced Math and Physics problems used by ${impact.ongkoStudents.toLocaleString()}+ students in national events.`
       },
       {
         "@type": "Organization",
-        "name": "Team Nokkhotropoth × Hack Club",
+        "name": "Team Nokkhotropoth",
         "description": `Co-Founder & Head of Mechanical Design of a ${impact.roboticsMembers}-member MIT-licensed assistive-robotics startup. Engineered ${impact.roboticsDevices}+ devices, shipped to ${impact.roboticsClinics}+ clinics, raised $${impact.roboticsRaisedUsd.toLocaleString()}+, trained ${impact.roboticsStudents}+ students, and co-hosted an international event.`
       },
       {
@@ -458,7 +458,7 @@ export default function Home() {
       },
       {
         "@type": "Organization",
-        "name": "Team Nokkhotropoth × Hack Club",
+        "name": "Team Nokkhotropoth",
         "url": "https://github.com/Dumbo-programmer?tab=repositories&q=robot",
         "description": `Co-Founder & Head of Mechanical Design of a ${impact.roboticsMembers}-member MIT-licensed assistive-robotics startup. Engineered ${impact.roboticsDevices}+ devices, shipped to ${impact.roboticsClinics}+ clinics, raised $${impact.roboticsRaisedUsd.toLocaleString()}+, trained ${impact.roboticsStudents}+ students, and co-hosted an international event.`,
         "keywords": "robotics-for-good, assistive systems, MIT license, Hack Club, mechanical design, healthcare robotics, accessibility"
@@ -467,7 +467,7 @@ export default function Home() {
         "@type": "Organization",
         "name": "Ongko",
         "url": "#",
-        "description": `Core Member of one of the biggest STEM nonprofits in Bangladesh. Authored ${impact.ongkoProblems}+ advanced Math and Physics problems used by ${impact.ongkoStudents.toLocaleString()}+ students in national events.`,
+        "description": `Academic Team Member of one of the biggest STEM nonprofits in Bangladesh. Authored ${impact.ongkoProblems}+ advanced Math and Physics problems used by ${impact.ongkoStudents.toLocaleString()}+ students in national events.`,
         "keywords": "STEM nonprofit, math olympiad, physics olympiad, 16,000 students, Bangladesh"
       },
       {

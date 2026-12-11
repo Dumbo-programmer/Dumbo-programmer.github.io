@@ -12,9 +12,8 @@ export const profile = {
   shortBio:
     "Problem solver, programmer, and STEM educator from Dhaka, Bangladesh. I build software, write about debugging, and make advanced mathematics and physics free for students.",
   longBio:
-    "I'm Tawhid Bin Omar, a Bangladeshi problem solver, programmer, and STEM educator. I've spent over nine years building things, exploring ideas, and solving problems, with 250+ projects spanning software, mathematics, and STEM education. My work includes an open mathematics engine used by 1,000+ university students, STEM tools reaching 15,000+ users, and contributions to Grepper that have helped 54,000+ developers resolve over 85,000 bugs.\n\n" +
-    "Beyond building software, I'm deeply involved in making STEM education more accessible. I founded the Open Problem Solving Library alongside Dr. MAH Khan, Head of Mathematics at BUET, bringing together years of Olympiad experience, problem-solving resources, and educational material. Through teaching and STEM initiatives, I've helped train 500+ students, including 300+ national Olympiad medalists.\n\n" +
-    "At the heart of everything I do is a simple interest: understanding how things work, figuring out difficult problems, and making what I learn useful to others.",
+    "I'm Tawhid Bin Omar, a Bangladeshi problem solver, programmer, and STEM educator. I've always been curious about how things work and drawn to the challenge of figuring things out. Over the years, that curiosity has grown into building software, exploring mathematics, and creating opportunities for others to learn.\n\n" +
+    "I'm still learning, still building, and still asking questions. What matters most to me is turning that curiosity into something that can make a difference for someone else.",
   location: "Dhaka, Bangladesh",
   email: "tawhidbinomar@gmail.com",
   links: {
@@ -59,7 +58,7 @@ export const impact = {
   ongkoProblems: 50,
   ongkoStudents: 16_000,
 
-  roboticsName: "Team Nokkhotropoth × Hack Club",
+  roboticsName: "Team Nokkhotropoth",
   roboticsMembers: 13,
   roboticsDevices: 10,
   roboticsClinics: 50,

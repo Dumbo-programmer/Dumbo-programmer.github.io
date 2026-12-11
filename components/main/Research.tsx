@@ -40,9 +40,9 @@ const researchData: {
   {
     typeA: "image",
     src: "/ongko.png",
-    title: "Ongko — Core Member",
+    title: "Ongko — Academic Team Member",
     link: "#",
-    sub: "Core Member · one of the biggest STEM nonprofits in Bangladesh",
+    sub: "Academic Team Member · one of the biggest STEM nonprofits in Bangladesh",
     description:
       "Core member of one of Bangladesh's largest STEM nonprofits. Authored 50+ advanced mathematics and physics problems used by 16,000+ students in national events, and helped run academic excellence programs across math and physics cohorts.",
     tags: [
@@ -73,7 +73,7 @@ const researchData: {
   {
     typeA: "image",
     src: "/teamnk.png",
-    title: "Team Nokkhotropoth × Hack Club",
+    title: "Team Nokkhotropoth",
     link: "https://github.com/Dumbo-programmer?tab=repositories&q=robot",
     linkLabel: "Robotics repositories",
     sub: "Co-Founder & Head of Mechanical Design",
