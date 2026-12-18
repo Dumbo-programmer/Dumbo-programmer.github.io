@@ -122,8 +122,40 @@ const projectData: {
   },
   {
     typeA: "image",
+    src: "/fourthbearinggame.png",
+    title: "The Fourth Bearing (A Boring Sorta Visual Novel)",
+    link: "https://tawhidzip.itch.io/the-fourth-bearinga-boring-sorta-visual-novel",
+    linkLabel: "Play on itch.io",
+    description:
+      "A short atmospheric narrative mystery where you wake adrift in a lifeboat with three strangers and an empty fourth seat that is still wet. Investigate drifting shores, inspect tactile clues, tune an old radio, and keep a handwritten five-page logbook where permanent ink shapes the ending.",
+    purpose:
+      "Explore a story where what you choose to record matters as much as what you discover, turning note-taking into a narrative mechanic.",
+    impact:
+      "Released as a free browser-playable HTML5 visual novel with branching routes, 3 distinct endings, auto-save, chapter select, and an ending gallery.",
+    users:
+      "Players who enjoy short, atmospheric mystery visual novels with interactive clue inspection and multiple endings.",
+    tags: ["HTML5", "Visual Novel", "Interactive Fiction", "Mystery", "Psychological Horror"],
+  },
+  {
+    typeA: "image",
+    src: "/fpga%20rewrites%20itself.png",
+    title: "How an FPGA Rewires Itself in Hardware",
+    link: "https://kawaiipga.vercel.app/",
+    linkLabel: "View the interactive explainer",
+    description:
+      "An interactive web explainer that visualizes how an FPGA can reconfigure its own hardware logic, making a low-level digital design concept easier to understand through step-by-step exploration.",
+    purpose:
+      "Make the idea of hardware self-reconfiguration tangible for learners who usually only see FPGAs described in static diagrams.",
+    impact:
+      "Published as a live interactive explainer on the web for students and curious builders exploring FPGA and digital logic concepts.",
+    users:
+      "Students, hobbyists, and developers curious about FPGAs, reconfigurable hardware, and digital logic.",
+    tags: ["FPGA", "Hardware", "Digital Logic", "Interactive", "Education"],
+  },
+  {
+    typeA: "image",
     src: "/crates.png",
-    title: "Rust Libraries — Algorithms, Statistics & README Generator",
+    title: "Rust Libraries - Algorithms, Statistics & README Generator",
     link: "https://crates.io/users/Dumbo-programmer",
     repo: "https://github.com/Dumbo-programmer?tab=repositories&q=&type=&language=rust",
     repoLabel: "Rust repos on GitHub",
